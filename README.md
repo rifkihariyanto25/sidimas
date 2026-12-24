@@ -1117,7 +1117,7 @@ Contributions are welcome! This project is open to contributions.
 
 ## 📝 License
 
-This project is **open source** and available for educational purposes.
+Copyright (c) 2025 RAFFZ Project (Team Asal Masuk). All rights reserved. See [LICENSE](LICENSE). Contact: [Rifki Aditya Hariyanto](https://github.com/rifkihariyanto25).
 
 ---
 
