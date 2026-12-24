@@ -1,11 +1,11 @@
-# 🌄 SIDIMAS - Sistem Informasi Digital Banyumas
+# 🌄 SIDIMAS - Banyumas Digital Information System
 
 [![Next.js](https://img.shields.io/badge/Next.js-14+-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![Supabase](https://img.shields.io/badge/Supabase-Database-green?style=for-the-badge&logo=supabase)](https://supabase.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com)
 
-> **🏆 Project Lomba** - Platform digital komprehensif untuk mempromosikan dan mengelola informasi pariwisata, kuliner, dan budaya Kabupaten Banyumas.
+> **🏆 Competition Project** - A comprehensive digital platform for promoting and managing information on tourism, culinary, and culture in Banyumas Regency, Indonesia.
 
 <div align="center">
 
@@ -19,51 +19,51 @@
 
 </div>
 
-## 📋 Deskripsi Sistem
+## 📋 System Description
 
-**SIDIMAS (Sistem Informasi Digital Banyumas)** adalah platform web modern yang dikembangkan untuk memudahkan masyarakat dan wisatawan dalam mengeksplorasi kekayaan Kabupaten Banyumas. Sistem ini menyediakan informasi lengkap mengenai:
+**SIDIMAS (Sistem Informasi Digital Banyumas)** is a modern web platform developed to help residents and tourists explore the richness of Banyumas Regency. The system provides complete information on:
 
-- 🏞️ **Wisata**: Destinasi wisata alam, budaya, dan edukasi
-- 🍜 **Kuliner**: Makanan khas dan rekomendasi tempat makan
-- 🎭 **Budaya**: Kesenian, tradisi, dan warisan budaya Banyumas
+- 🏞️ **Tourism (Wisata)**: Natural, cultural, and educational destinations
+- 🍜 **Culinary (Kuliner)**: Local specialties and places to eat
+- 🎭 **Culture (Budaya)**: Arts, traditions, and cultural heritage of Banyumas
 
-### 🎯 Tujuan Proyek
+### 🎯 Project Goals
 
-**SIDIMAS** dikembangkan sebagai solusi digital untuk mendukung pariwisata dan pelestarian budaya Kabupaten Banyumas dengan tujuan:
+**SIDIMAS** was developed as a digital solution to support tourism and cultural preservation in Banyumas Regency, with these goals:
 
-1. **📈 Promosi Pariwisata Lokal**: Meningkatkan visibilitas destinasi wisata Banyumas ke tingkat nasional
-2. **🎨 Pelestarian Budaya**: Mendokumentasikan dan mempromosikan warisan budaya lokal
-3. **💻 Digitalisasi Informasi**: Menyediakan akses informasi pariwisata yang mudah, cepat, dan terpusat
-4. **⚡ Kemudahan Pengelolaan**: Admin dapat mengelola konten secara real-time tanpa coding
-5. **🎯 User Experience**: Interface modern dan responsif untuk semua perangkat
+1. **📈 Local Tourism Promotion**: Increase the national visibility of Banyumas destinations
+2. **🎨 Cultural Preservation**: Document and promote local cultural heritage
+3. **💻 Digital Information**: Provide easy, fast, and centralized access to tourism information
+4. **⚡ Easy Management**: Admins can manage content in real time without coding
+5. **🎯 User Experience**: Modern and responsive interface for all devices
 
 ---
 
-## ✨ Fitur Utama
+## ✨ Main Features
 
-#### 1. **Homepage dengan Hero Slider**
+#### 1. **Homepage with Hero Slider**
 
-- **Dynamic Slides**: 3 slide utama (Wisata, Kuliner, Budaya) dengan transisi smooth
-- **Logo Loop Animation**: Showcasing 4 gambar terbaru per kategori dengan infinite scroll
-- **Auto-Play**: Slide otomatis berganti setiap 5 detik
-- **Swiper Navigation**: Pagination dots dan navigation arrows
-- **Fade Effect**: Transisi slide menggunakan fade effect
-- **Real-time Data**: Data langsung dari database Supabase
+- **Dynamic Slides**: 3 main slides (Wisata, Kuliner, Budaya) with smooth transitions
+- **Logo Loop Animation**: Showcases the 4 latest images per category with infinite scroll
+- **Auto-Play**: Slides change automatically every 5 seconds
+- **Swiper Navigation**: Pagination dots and navigation arrows
+- **Fade Effect**: Slide transitions use a fade effect
+- **Real-time Data**: Data comes directly from the Supabase database
 
-#### 2. **Halaman Kategori**
+#### 2. **Category Pages**
 
-- **Wisata Page**:
-  - Grid display destinasi wisata
-  - Filter dan search functionality
-  - Detail view dengan gambar, deskripsi, dan lokasi
-- **Kuliner Page**:
-  - Showcase makanan khas Banyumas
-  - Informasi tempat kuliner
-  - Rating dan review (upcoming)
-- **Budaya Page**:
-  - Timeline kesenian dan tradisi
-  - Galeri budaya interaktif
-  - Informasi event budaya
+- **Tourism Page (Wisata)**:
+  - Grid display of tourist destinations
+  - Filter and search functionality
+  - Detail view with images, description, and location
+- **Culinary Page (Kuliner)**:
+  - Showcase of Banyumas specialties
+  - Information on places to eat
+  - Ratings and reviews (upcoming)
+- **Culture Page (Budaya)**:
+  - Timeline of arts and traditions
+  - Interactive culture gallery
+  - Cultural event information
 
 #### 3. **Admin Dashboard**
 
@@ -73,30 +73,30 @@
   - Kuliner Management
   - Budaya Management
 - **CRUD Operations**:
-  - Create: Upload gambar + isi form
-  - Read: Tampilan grid/list konten
-  - Update: Edit konten dengan preview
-  - Delete: Hapus konten dengan konfirmasi
+  - Create: Upload an image + fill in the form
+  - Read: Grid/list view of content
+  - Update: Edit content with a preview
+  - Delete: Delete content with confirmation
 - **Image Upload**:
-  - Direct upload ke Supabase Storage
-  - Auto-resize dan optimization
-  - Preview sebelum upload
-  - Validasi format dan ukuran
-- **Real-time Updates**: Perubahan langsung tersinkronisasi
+  - Direct upload to Supabase Storage
+  - Auto-resize and optimization
+  - Preview before upload
+  - Format and size validation
+- **Real-time Updates**: Changes are synchronized immediately
 
 #### 4. **Responsive Design**
 
-- **Mobile First**: Optimasi untuk mobile devices
-- **Tablet Support**: Layout adaptif untuk tablet
-- **Desktop Optimization**: Full feature untuk desktop
+- **Mobile First**: Optimized for mobile devices
+- **Tablet Support**: Adaptive layout for tablets
+- **Desktop Optimization**: Full features on desktop
 - **Cross-browser Compatible**: Support Chrome, Firefox, Safari, Edge
 
 #### 5. **Performance Optimization**
 
 - **Next.js Image Component**: Automatic image optimization
 - **Lazy Loading**: Load image on demand
-- **Code Splitting**: Automatic code splitting oleh Next.js
-- **Static Generation**: Pre-rendering untuk performa maksimal
+- **Code Splitting**: Automatic code splitting by Next.js
+- **Static Generation**: Pre-rendering for maximum performance
 - **CDN Delivery**: Asset delivery via Vercel CDN
 
 ---
@@ -112,7 +112,7 @@
 - **Language**: JavaScript/JSX (ES6+)
 - **Styling**:
   - [Tailwind CSS](https://tailwindcss.com) - Utility-first CSS framework
-  - Custom CSS - Untuk animasi dan styling khusus
+  - Custom CSS - For animations and special styling
   - CSS Modules - Scoped styling per component
 - **UI Libraries**:
   - [Swiper.js](https://swiperjs.com) - Modern slider/carousel (v11+)
@@ -126,10 +126,10 @@
   - Row Level Security (RLS)
   - Auto-generated REST API
 - **Storage**: Supabase Storage
-  - Public bucket untuk images
+  - Public bucket for images
   - CDN delivery
   - Automatic URL generation
-- **Authentication**: Supabase Auth (untuk admin panel)
+- **Authentication**: Supabase Auth (for the admin panel)
 
 ### Development Tools
 
@@ -188,7 +188,7 @@
 └─────────────────────┘       └─────────────────────┘       └─────────────────────┘
 ```
 
-### 1. Tabel `konten` (Homepage Content)
+### 1. Table: `konten` (Homepage Content)
 
 ```sql
 create table public.konten (
@@ -198,30 +198,30 @@ create table public.konten (
   created_at timestamp with time zone default now()
 );
 
--- Indexes untuk performa
+-- Indexes for performance
 create index idx_konten_kategori on public.konten(kategori);
 create index idx_konten_created_at on public.konten(created_at desc);
 ```
 
-**Deskripsi Field:**
+**Field Descriptions:**
 
-| Field        | Type        | Constraint      | Deskripsi                         |
+| Field        | Type        | Constraint      | Description                       |
 | ------------ | ----------- | --------------- | --------------------------------- |
 | `id`         | UUID        | PRIMARY KEY     | Unique identifier, auto-generated |
-| `kategori`   | TEXT        | CHECK, NOT NULL | Kategori: wisata/budaya/kuliner   |
-| `gambar_url` | TEXT        | DEFAULT ''      | URL gambar dari Supabase Storage  |
-| `created_at` | TIMESTAMPTZ | DEFAULT now()   | Timestamp pembuatan record        |
+| `kategori`   | TEXT        | CHECK, NOT NULL | Category: wisata/budaya/kuliner   |
+| `gambar_url` | TEXT        | DEFAULT ''      | Image URL from Supabase Storage   |
+| `created_at` | TIMESTAMPTZ | DEFAULT now()   | Record creation timestamp         |
 
-**Fungsi:**
+**Purpose:**
 
-- ✅ Menyimpan gambar untuk hero slider homepage
-- ✅ Sistem mengambil 4 gambar terbaru per kategori
-- ✅ Digunakan oleh LogoLoop component di setiap slide
+- ✅ Stores images for the homepage hero slider
+- ✅ The system fetches the 4 latest images per category
+- ✅ Used by the LogoLoop component in every slide
 
-**Contoh Query:**
+**Example Query:**
 
 ```sql
--- Ambil 4 gambar wisata terbaru
+-- Get the 4 latest tourism images
 SELECT id, gambar_url
 FROM konten
 WHERE kategori = 'wisata'
@@ -229,7 +229,7 @@ ORDER BY created_at DESC
 LIMIT 4;
 ```
 
-#### 2. Tabel: `konten_wisata` (Wisata Content)
+#### 2. Table: `konten_wisata` (Tourism Content)
 
 ```sql
 create table public.konten_wisata (
@@ -241,28 +241,28 @@ create table public.konten_wisata (
   created_at timestamp with time zone default now()
 );
 
--- Create index untuk search
+-- Create index for search
 create index idx_wisata_nama on public.konten_wisata(nama);
 create index idx_wisata_created_at on public.konten_wisata(created_at desc);
 ```
 
-**Deskripsi Field:**
-| Field | Type | Constraint | Deskripsi |
+**Field Descriptions:**
+| Field | Type | Constraint | Description |
 |-------|------|------------|-----------|
 | `id` | UUID | PRIMARY KEY | Unique identifier |
-| `nama` | TEXT | NOT NULL | Nama destinasi wisata |
-| `deskripsi` | TEXT | - | Deskripsi lengkap destinasi |
-| `gambar_url` | TEXT | - | URL gambar wisata |
-| `lokasi` | TEXT | - | Alamat/lokasi wisata |
-| `created_at` | TIMESTAMPTZ | DEFAULT now() | Timestamp pembuatan |
+| `nama` | TEXT | NOT NULL | Destination name |
+| `deskripsi` | TEXT | - | Full destination description |
+| `gambar_url` | TEXT | - | Destination image URL |
+| `lokasi` | TEXT | - | Destination address/location |
+| `created_at` | TIMESTAMPTZ | DEFAULT now() | Creation timestamp |
 
-**Fungsi:**
+**Purpose:**
 
-- Menyimpan data destinasi wisata detail
-- Ditampilkan di halaman `/wisata`
-- Support CRUD dari admin dashboard
+- Stores detailed tourist destination data
+- Displayed on the `/wisata` page
+- Supports CRUD from the admin dashboard
 
-#### 3. Tabel: `konten_kuliner` (Kuliner Content)
+#### 3. Table: `konten_kuliner` (Culinary Content)
 
 ```sql
 create table public.konten_kuliner (
@@ -279,25 +279,23 @@ create index idx_kuliner_nama on public.konten_kuliner(nama);
 create index idx_kuliner_created_at on public.konten_kuliner(created_at desc);
 ```
 
-**Deskripsi Field:**
-| Field | Type | Constraint | Deskripsi |
+**Field Descriptions:**
+| Field | Type | Constraint | Description |
 |-------|------|------------|-----------|
 | `id` | UUID | PRIMARY KEY | Unique identifier |
-| `nama` | TEXT | NOT NULL | Nama makanan/tempat kuliner |
-| `deskripsi` | TEXT | - | Deskripsi kuliner |
-| `gambar_url` | TEXT | - | URL gambar kuliner |
-| `lokasi` | TEXT | - | Lokasi tempat kuliner |
-| `created_at` | TIMESTAMPTZ | DEFAULT now() | Timestamp pembuatan |
+| `nama` | TEXT | NOT NULL | Name of the food/place to eat |
+| `deskripsi` | TEXT | - | Culinary description |
+| `gambar_url` | TEXT | - | Culinary image URL |
+| `lokasi` | TEXT | - | Location of the place to eat |
+| `created_at` | TIMESTAMPTZ | DEFAULT now() | Creation timestamp |
 
-**Fungsi:**
+**Purpose:**
 
-- Menyimpan data kuliner Banyumas
-- Ditampilkan di halaman `/kuliner`
-- Managed dari admin panel
+- Stores Banyumas culinary data
+- Displayed on the `/kuliner` page
+- Managed from the admin panel
 
-#### 4. Tabel: `konten_budaya` (Budaya Content)
-
-#### 4. Tabel: `konten_budaya` (Budaya Content)
+#### 4. Table: `konten_budaya` (Culture Content)
 
 ```sql
 create table public.konten_budaya (
@@ -314,21 +312,21 @@ create index idx_budaya_nama on public.konten_budaya(nama);
 create index idx_budaya_created_at on public.konten_budaya(created_at desc);
 ```
 
-**Deskripsi Field:**
-| Field | Type | Constraint | Deskripsi |
+**Field Descriptions:**
+| Field | Type | Constraint | Description |
 |-------|------|------------|-----------|
 | `id` | UUID | PRIMARY KEY | Unique identifier |
-| `nama` | TEXT | NOT NULL | Nama kesenian/budaya |
-| `deskripsi` | TEXT | - | Deskripsi budaya |
-| `gambar_url` | TEXT | - | URL gambar budaya |
-| `lokasi` | TEXT | - | Lokasi event/pertunjukan |
-| `created_at` | TIMESTAMPTZ | DEFAULT now() | Timestamp pembuatan |
+| `nama` | TEXT | NOT NULL | Name of the art/tradition |
+| `deskripsi` | TEXT | - | Culture description |
+| `gambar_url` | TEXT | - | Culture image URL |
+| `lokasi` | TEXT | - | Event/performance location |
+| `created_at` | TIMESTAMPTZ | DEFAULT now() | Creation timestamp |
 
-**Fungsi:**
+**Purpose:**
 
-- Menyimpan data budaya dan kesenian Banyumas
-- Ditampilkan di halaman `/budaya`
-- Managed dari admin dashboard
+- Stores Banyumas culture and arts data
+- Displayed on the `/budaya` page
+- Managed from the admin dashboard
 
 ### Storage Configuration
 
@@ -339,7 +337,7 @@ create index idx_budaya_created_at on public.konten_budaya(created_at desc);
 ```
 Bucket Name: images
 Visibility: Public
-File Size Limit: 5MB (enforced di frontend)
+File Size Limit: 5MB (enforced on the frontend)
 Allowed MIME Types: image/jpeg, image/png, image/gif, image/webp
 ```
 
@@ -366,12 +364,12 @@ create policy "Public Access"
 on storage.objects for select
 using ( bucket_id = 'images' );
 
--- Enable authenticated insert (untuk admin)
+-- Enable authenticated insert (for admin)
 create policy "Authenticated users can upload"
 on storage.objects for insert
 with check ( bucket_id = 'images' and auth.role() = 'authenticated' );
 
--- Enable authenticated delete (untuk admin)
+-- Enable authenticated delete (for admin)
 create policy "Authenticated users can delete"
 on storage.objects for delete
 using ( bucket_id = 'images' and auth.role() = 'authenticated' );
@@ -383,17 +381,17 @@ using ( bucket_id = 'images' and auth.role() = 'authenticated' );
 
 ### Prerequisites
 
-Sebelum memulai, pastikan telah terinstal:
+Before you start, make sure the following are installed or available:
 
-- **Node.js**: v18.0.0 atau lebih tinggi ([Download](https://nodejs.org))
-- **npm**: v9.0.0 atau lebih tinggi (included dengan Node.js)
-- **Git**: Untuk version control ([Download](https://git-scm.com))
-- **Akun Supabase**: Gratis di [supabase.com](https://supabase.com)
+- **Node.js**: v18.0.0 or higher ([Download](https://nodejs.org))
+- **npm**: v9.0.0 or higher (included with Node.js)
+- **Git**: For version control ([Download](https://git-scm.com))
+- **Supabase account**: Free at [supabase.com](https://supabase.com)
 - **Code Editor**: VS Code recommended ([Download](https://code.visualstudio.com))
 
-### Instalasi
+### Installation
 
-1. **Clone repository**
+#### 1. **Clone the repository**
 
 ```bash
 git clone https://github.com/rifkihariyanto25/sidimas.git
@@ -403,50 +401,50 @@ cd sidimas
 #### 2. **Install Dependencies**
 
 ```bash
-# Menggunakan npm
+# Using npm
 npm install
 
-# Atau menggunakan yarn
+# Or using yarn
 yarn install
 
-# Atau menggunakan pnpm
+# Or using pnpm
 pnpm install
 ```
 
-**Dependencies yang akan terinstall:**
+**Dependencies that will be installed:**
 
 - Next.js framework
 - React & React DOM
 - Supabase client library
-- Swiper.js untuk slider
-- Framer Motion untuk animasi
-- Tailwind CSS untuk styling
+- Swiper.js for the slider
+- Framer Motion for animations
+- Tailwind CSS for styling
 
 #### 3. **Setup Environment Variables**
 
-Buat file `.env.local` di root project dan isi dengan:
+Create a `.env.local` file in the project root and fill it with:
 
 ```env
 # Supabase Configuration
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
 
-# Optional: Admin Credentials (untuk development)
+# Optional: Admin Credentials (for development)
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD=your-secure-password
 ```
 
-**Cara mendapatkan Supabase credentials:**
+**How to get the Supabase credentials:**
 
-1. Buka [supabase.com](https://supabase.com) dan login
-2. Create new project atau pilih existing project
-3. Buka **Settings** → **API**
-4. Copy **Project URL** ke `NEXT_PUBLIC_SUPABASE_URL`
-5. Copy **anon/public key** ke `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+1. Open [supabase.com](https://supabase.com) and log in
+2. Create a new project or choose an existing one
+3. Open **Settings** → **API**
+4. Copy the **Project URL** to `NEXT_PUBLIC_SUPABASE_URL`
+5. Copy the **anon/public key** to `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-#### 4. **Setup Database di Supabase**
+#### 4. **Set Up the Database in Supabase**
 
-Jalankan SQL berikut di Supabase SQL Editor:
+Run the following SQL in the Supabase SQL Editor:
 
 ```sql
 -- ===============================================
@@ -495,25 +493,25 @@ create table public.konten_budaya (
 );
 ```
 
-5. **Setup Storage Bucket**
+#### 5. **Set Up the Storage Bucket**
 
-Di Supabase Dashboard:
+In the Supabase Dashboard:
 
-- Buka **Storage**
-- Klik **New Bucket**
-- Nama: `images`
-- Centang **Public bucket**
-- Klik **Create bucket**
+- Open **Storage**
+- Click **New Bucket**
+- Name: `images`
+- Check **Public bucket**
+- Click **Create bucket**
 
-6. **Run Development Server**
+#### 6. **Run the Development Server**
 
 ```bash
 npm run dev
 ```
 
-Server akan berjalan di [http://localhost:3000](http://localhost:3000)
+The server runs at [http://localhost:3000](http://localhost:3000)
 
-**Output yang diharapkan:**
+**Expected output:**
 
 ```
   ▲ Next.js 14.x.x
@@ -525,7 +523,7 @@ Server akan berjalan di [http://localhost:3000](http://localhost:3000)
 
 #### 7. **Verify Installation**
 
-Buka browser dan test:
+Open a browser and test:
 
 - ✅ Homepage: `http://localhost:3000`
 - ✅ Wisata: `http://localhost:3000/wisata`
@@ -536,7 +534,7 @@ Buka browser dan test:
 
 ---
 
-## 📂 Struktur Folder
+## 📂 Folder Structure
 
 ```
 sidimas/
@@ -546,9 +544,9 @@ sidimas/
 │   │   ├── admin/       # Admin panel
 │   │   │   ├── page.js
 │   │   │   └── login/
-│   │   ├── wisata/      # Halaman Wisata
-│   │   ├── kuliner/     # Halaman Kuliner
-│   │   ├── budaya/      # Halaman Budaya
+│   │   ├── wisata/      # Tourism page
+│   │   ├── kuliner/     # Culinary page
+│   │   ├── budaya/      # Culture page
 │   │   ├── components/  # Reusable components
 │   │   │   ├── AdminDashboard.js
 │   │   │   ├── Navbar.js
@@ -570,48 +568,48 @@ sidimas/
 **Development Mode:**
 
 - URL: `http://localhost:3000/admin/login`
-- Username: (sesuai `.env.local`)
-- Password: (sesuai `.env.local`)
+- Username: (as set in `.env.local`)
+- Password: (as set in `.env.local`)
 
 **Production:**
 
-- Gunakan Supabase Authentication
-- Setup user via Supabase Dashboard → Authentication
+- Use Supabase Authentication
+- Set up users through Supabase Dashboard → Authentication
 
 ### Admin Features
 
 #### 1. **Dashboard (🏠 Homepage Management)**
 
-**Fungsi:**
+**Purpose:**
 
-- Mengelola konten hero slider homepage
-- Upload gambar untuk 3 kategori: Wisata, Kuliner, Budaya
-- Setiap kategori menampilkan 4 gambar terbaru di LogoLoop
+- Manages the homepage hero slider content
+- Uploads images for 3 categories: Wisata, Kuliner, Budaya
+- Each category displays its 4 latest images in LogoLoop
 
-**Cara Pakai:**
+**How to Use:**
 
-1. Login ke admin panel
-2. Klik menu **Dashboard** di sidebar
-3. Pilih **Kategori** dari dropdown (Wisata/Kuliner/Budaya)
-4. Klik **Choose File** dan pilih gambar (max 5MB)
-5. Preview gambar akan muncul
-6. Klik **Tambah** untuk upload
-7. Gambar tersimpan ke Supabase Storage bucket `images`
-8. URL gambar tersimpan ke database tabel `konten`
-9. Homepage otomatis update dengan gambar baru
+1. Log in to the admin panel
+2. Click the **Dashboard** menu in the sidebar
+3. Choose a **Kategori** (Category) from the dropdown (Wisata/Kuliner/Budaya)
+4. Click **Choose File** and select an image (max 5MB)
+5. The image preview appears
+6. Click **Tambah** (Add) to upload
+7. The image is saved to the Supabase Storage bucket `images`
+8. The image URL is saved to the `konten` database table
+9. The homepage updates automatically with the new image
 
-**Validasi:**
+**Validation:**
 
 - ✅ Format: JPG, JPEG, PNG, GIF, WebP
-- ✅ Ukuran: Maksimal 5MB
-- ✅ Kategori: Harus dipilih
+- ✅ Size: Maximum 5MB
+- ✅ Category: Must be selected
 
 #### 2. **Wisata Management**
 
-**Fungsi:**
+**Purpose:**
 
-- CRUD destinasi wisata Banyumas
-- Form: Nama, Deskripsi, Lokasi, Upload Gambar
+- CRUD for Banyumas tourist destinations
+- Form: Name, Description, Location, Image Upload
 
 **Workflow:**
 
@@ -625,10 +623,10 @@ Add → Fill Form → Upload Image → Submit
 
 #### 3. **Kuliner Management**
 
-**Fungsi:**
+**Purpose:**
 
-- CRUD kuliner dan tempat makan
-- Form: Nama, Deskripsi, Lokasi, Upload Gambar
+- CRUD for food and places to eat
+- Form: Name, Description, Location, Image Upload
 
 **Workflow:**
 
@@ -642,10 +640,10 @@ Add → Fill Form → Upload Image → Submit
 
 #### 4. **Budaya Management**
 
-**Fungsi:**
+**Purpose:**
 
-- CRUD kesenian dan budaya lokal
-- Form: Nama, Deskripsi, Lokasi, Upload Gambar
+- CRUD for local arts and culture
+- Form: Name, Description, Location, Image Upload
 
 **Workflow:**
 
@@ -657,21 +655,19 @@ Add → Fill Form → Upload Image → Submit
    Display: /budaya page
 ```
 
-### Upload Gambar
+### Image Upload
 
-- Ukuran maksimal: 5MB
+- Maximum size: 5MB
 - Format: JPG, JPEG, PNG, GIF, WebP
-- Otomatis tersimpan di Supabase Storage bucket `images`
+- Automatically saved in the Supabase Storage bucket `images`
 
 ## 🌐 Deployment
 
-### Deploy ke Vercel (Recommended)
+### Deploy to Vercel (Recommended)
 
-#### Method 1: Via GitHub (Otomatis)
+#### Method 1: Via GitHub (Automatic)
 
-#### Method 1: Via GitHub (Otomatis)
-
-1. **Push ke GitHub**
+1. **Push to GitHub**
 
 ```bash
 git add .
@@ -679,13 +675,13 @@ git commit -m "Initial commit"
 git push origin main
 ```
 
-2. **Import di Vercel**
+2. **Import in Vercel**
 
-   - Buka [vercel.com](https://vercel.com)
-   - Login dengan GitHub account
-   - Klik **Add New** → **Project**
-   - Import repository `rifkihariyanto25/sidimas`
-   - Klik **Import**
+   - Open [vercel.com](https://vercel.com)
+   - Log in with your GitHub account
+   - Click **Add New** → **Project**
+   - Import the `rifkihariyanto25/sidimas` repository
+   - Click **Import**
 
 3. **Configure Project**
 
@@ -696,7 +692,7 @@ git push origin main
 
 4. **Add Environment Variables**
 
-   Klik **Environment Variables** dan tambahkan:
+   Click **Environment Variables** and add:
 
    ```
    NEXT_PUBLIC_SUPABASE_URL = https://your-project.supabase.co
@@ -704,9 +700,9 @@ git push origin main
    ```
 
 5. **Deploy**
-   - Klik **Deploy**
-   - Tunggu build selesai (~2-3 menit)
-   - Selesai! 🎉
+   - Click **Deploy**
+   - Wait for the build to finish (~2-3 minutes)
+   - Done! 🎉
 
 #### Method 2: Via Vercel CLI
 
@@ -734,9 +730,9 @@ vercel --prod
 - ✅ Check mobile responsiveness
 - ✅ Test all navigation links
 
-### Environment Variables di Vercel
+### Environment Variables in Vercel
 
-Di **Vercel Dashboard** → **Settings** → **Environment Variables**:
+In **Vercel Dashboard** → **Settings** → **Environment Variables**:
 
 | Key                             | Value                     | Environment                      |
 | ------------------------------- | ------------------------- | -------------------------------- |
@@ -745,166 +741,166 @@ Di **Vercel Dashboard** → **Settings** → **Environment Variables**:
 
 ### Custom Domain (Optional)
 
-1. Buka **Vercel Dashboard** → **Settings** → **Domains**
-2. Klik **Add Domain**
-3. Masukkan domain (contoh: `sidimas.com`)
-4. Follow instruksi DNS configuration
-5. Tunggu DNS propagation (~24 jam)
+1. Open **Vercel Dashboard** → **Settings** → **Domains**
+2. Click **Add Domain**
+3. Enter the domain (example: `sidimas.com`)
+4. Follow the DNS configuration instructions
+5. Wait for DNS propagation (~24 hours)
 
 ---
 
-## 📖 Cara Penggunaan
+## 📖 Usage Guide
 
-### Untuk Pengunjung (Public)
+### For Visitors (Public)
 
-#### 1. **Menjelajahi Homepage**
+#### 1. **Exploring the Homepage**
 
-- Buka website
-- Hero slider otomatis berganti setiap 5 detik
-- Lihat showcase 3 kategori: Wisata, Kuliner, Budaya
-- Klik slide untuk navigasi ke halaman kategori
+- Open the website
+- The hero slider changes automatically every 5 seconds
+- See the showcase of 3 categories: Wisata, Kuliner, Budaya
+- Click a slide to go to its category page
 
-#### 2. **Mengakses Halaman Kategori**
+#### 2. **Opening the Category Pages**
 
-**Wisata:**
+**Tourism (Wisata):**
 
-- Klik navbar **Wisata** atau slide Wisata
-- Browse destinasi wisata Banyumas
-- Lihat detail: nama, deskripsi, lokasi, gambar
+- Click **Wisata** in the navbar or the Wisata slide
+- Browse Banyumas tourist destinations
+- See the details: name, description, location, image
 
-**Kuliner:**
+**Culinary (Kuliner):**
 
-- Klik navbar **Kuliner** atau slide Kuliner
-- Explore kuliner khas Banyumas
-- Informasi tempat makan dan menu khas
+- Click **Kuliner** in the navbar or the Kuliner slide
+- Explore Banyumas specialties
+- Information on places to eat and signature dishes
 
-**Budaya:**
+**Culture (Budaya):**
 
-- Klik navbar **Budaya** atau slide Budaya
-- Pelajari kesenian dan tradisi lokal
-- Timeline budaya Banyumas
+- Click **Budaya** in the navbar or the Budaya slide
+- Learn about local arts and traditions
+- Banyumas culture timeline
 
-### Untuk Admin
+### For Admins
 
-#### 1. **Login Admin**
+#### 1. **Admin Login**
 
 ```
 URL: /admin/login
-Username: (sesuai config)
-Password: (sesuai config)
+Username: (as configured)
+Password: (as configured)
 ```
 
-**Langkah:**
+**Steps:**
 
-1. Buka `/admin/login`
-2. Masukkan username dan password
-3. Klik **Login**
-4. Redirect ke admin dashboard
+1. Open `/admin/login`
+2. Enter the username and password
+3. Click **Login**
+4. You are redirected to the admin dashboard
 
-#### 2. **Menambah Konten Homepage (Dashboard)**
+#### 2. **Adding Homepage Content (Dashboard)**
 
-**Tujuan:** Mengisi hero slider dengan gambar kategori
+**Goal:** Fill the hero slider with category images
 
 **Step-by-step:**
 
-1. Di sidebar, klik **Dashboard** (ikon 🏠)
-2. Pilih **Kategori** dari dropdown:
+1. In the sidebar, click **Dashboard** (🏠 icon)
+2. Choose a **Kategori** (Category) from the dropdown:
    - Wisata
    - Kuliner
    - Budaya
-3. Klik **Choose File**
-4. Pilih gambar (JPG/PNG, max 5MB)
-5. Preview muncul otomatis
-6. Klik **Tambah**
-7. Loading... Upload ke Supabase Storage
-8. Success! Gambar muncul di list
-9. Refresh homepage → Gambar tampil di LogoLoop
+3. Click **Choose File**
+4. Select an image (JPG/PNG, max 5MB)
+5. The preview appears automatically
+6. Click **Tambah** (Add)
+7. Loading... Uploading to Supabase Storage
+8. Success! The image appears in the list
+9. Refresh the homepage → The image appears in LogoLoop
 
-**Edit/Hapus:**
+**Edit/Delete:**
 
-- **Edit**: Klik tombol ✏️ → Upload gambar baru → Save
-- **Hapus**: Klik tombol 🗑️ → Konfirmasi → Delete
+- **Edit**: Click the ✏️ button → Upload a new image → Save
+- **Hapus** (Delete): Click the 🗑️ button → Confirm → Delete
 
-#### 3. **Mengelola Konten Wisata**
+#### 3. **Managing Tourism Content (Wisata)**
 
 **Step-by-step:**
 
-1. Klik sidebar **Wisata**
-2. Lihat list konten wisata existing
-3. Klik **Tambah Wisata** (tombol + hijau)
-4. Isi form:
-   - **Nama**: Nama destinasi (contoh: "Curug Cipendok")
-   - **Deskripsi**: Deskripsi lengkap destinasi
-   - **Lokasi**: Alamat lengkap (contoh: "Cilongok, Banyumas")
-   - **Gambar**: Upload foto destinasi
-5. Preview gambar muncul
-6. Klik **Tambah**
-7. Data tersimpan ke database `konten_wisata`
-8. Konten muncul di halaman `/wisata`
+1. Click **Wisata** in the sidebar
+2. View the list of existing tourism content
+3. Click **Tambah Wisata** (Add Tourism, green + button)
+4. Fill in the form:
+   - **Name**: Destination name (example: "Curug Cipendok")
+   - **Description**: Full destination description
+   - **Location**: Full address (example: "Cilongok, Banyumas")
+   - **Image**: Upload a photo of the destination
+5. The image preview appears
+6. Click **Tambah** (Add)
+7. The data is saved to the `konten_wisata` table
+8. The content appears on the `/wisata` page
 
-**Edit Konten:**
+**Edit Content:**
 
-1. Klik tombol **Edit** (✏️) pada item
-2. Form terisi dengan data existing
-3. Ubah field yang diinginkan
-4. Upload gambar baru (optional)
-5. Klik **Update**
+1. Click the **Edit** button (✏️) on an item
+2. The form is filled with the existing data
+3. Change the fields you want
+4. Upload a new image (optional)
+5. Click **Update**
 
-**Hapus Konten:**
+**Delete Content:**
 
-1. Klik tombol **Hapus** (🗑️)
-2. Konfirmasi penghapusan
-3. Data dan gambar terhapus permanent
+1. Click the **Hapus** (Delete) button (🗑️)
+2. Confirm the deletion
+3. The data and image are permanently deleted
 
-#### 4. **Mengelola Konten Kuliner**
+#### 4. **Managing Culinary Content (Kuliner)**
 
 **Same workflow as Wisata:**
 
 - Sidebar → **Kuliner**
-- Form: Nama, Deskripsi, Lokasi, Gambar
+- Form: Name, Description, Location, Image
 - Table: `konten_kuliner`
 - Display: `/kuliner` page
 
-#### 5. **Mengelola Konten Budaya**
+#### 5. **Managing Culture Content (Budaya)**
 
 **Same workflow as Wisata:**
 
 - Sidebar → **Budaya**
-- Form: Nama, Deskripsi, Lokasi, Gambar
+- Form: Name, Description, Location, Image
 - Table: `konten_budaya`
 - Display: `/budaya` page
 
 ### Tips & Best Practices
 
-#### Upload Gambar
+#### Image Upload
 
 ✅ **DO:**
 
-- Gunakan gambar berkualitas tinggi (min 1280x720px)
-- Compress gambar sebelum upload (gunakan TinyPNG)
-- Gunakan format JPG untuk foto, PNG untuk logo/grafis
-- Rename file dengan nama deskriptif (`curug-cipendok.jpg`)
+- Use high-quality images (min 1280x720px)
+- Compress images before uploading (use TinyPNG)
+- Use JPG for photos, PNG for logos/graphics
+- Give files descriptive names (`curug-cipendok.jpg`)
 
 ❌ **DON'T:**
 
-- Upload gambar > 5MB
-- Gunakan gambar blur/low quality
-- Upload file dengan nama random (`IMG_1234.jpg`)
+- Upload images > 5MB
+- Use blurry/low-quality images
+- Upload files with random names (`IMG_1234.jpg`)
 
 #### Content Writing
 
 ✅ **DO:**
 
-- Tulis deskripsi informatif dan menarik
-- Include informasi penting (jam buka, harga, akses)
-- Gunakan bahasa Indonesia yang baik dan benar
-- Tambahkan keyword untuk SEO
+- Write informative and engaging descriptions
+- Include important information (opening hours, prices, access)
+- Use proper and correct Indonesian
+- Add keywords for SEO
 
 ❌ **DON'T:**
 
-- Copy-paste dari website lain
-- Tulis deskripsi terlalu pendek
-- Gunakan bahasa informal/slang berlebihan
+- Copy-paste from other websites
+- Write descriptions that are too short
+- Overuse informal language/slang
 
 ---
 
@@ -959,7 +955,7 @@ Bucket not found: images
 
 **Solution:**
 
-1. Buka Supabase Dashboard → Storage
+1. Open Supabase Dashboard → Storage
 2. Create bucket named `images`
 3. **IMPORTANT:** Check **Public bucket**
 4. Retry upload
@@ -1007,7 +1003,7 @@ Error: NEXT_PUBLIC_SUPABASE_URL is not defined
 
 ### Debug Mode
 
-Enable console logs untuk debugging:
+Enable console logs for debugging:
 
 ```javascript
 // src/app/page.js
@@ -1068,29 +1064,29 @@ useEffect(() => {
 
 ---
 
-## 🏆 Informasi Lomba
+## 🏆 Competition Information
 
 **Project:** SIDIMAS - Sistem Informasi Digital Banyumas  
-**Tim:** Asal Masuk  
-**Institusi:** Telkom University Purwokerto  
-**Kategori:** Web Development / Digital Innovation  
-**Target:** Digitalisasi Pariwisata Kabupaten Banyumas
+**Team:** Asal Masuk  
+**Institution:** Telkom University Purwokerto  
+**Category:** Web Development / Digital Innovation  
+**Target:** Digitalization of tourism in Banyumas Regency
 
-### 🎯 Keunggulan Project
+### 🎯 Project Strengths
 
-1. ✅ **Real-time Content Management** - Admin dapat update konten kapan saja
-2. ✅ **Responsive Design** - Optimal di semua perangkat
+1. ✅ **Real-time Content Management** - Admins can update content at any time
+2. ✅ **Responsive Design** - Optimal on all devices
 3. ✅ **Modern Tech Stack** - Next.js 14 + Supabase
-4. ✅ **SEO Optimized** - Untuk visibilitas maksimal
-5. ✅ **Scalable Architecture** - Siap untuk pertumbuhan
-6. ✅ **User-friendly Interface** - Mudah digunakan semua kalangan
-7. ✅ **Cloud Deployment** - Hosting di Vercel dengan CDN global
+4. ✅ **SEO Optimized** - For maximum visibility
+5. ✅ **Scalable Architecture** - Ready for growth
+6. ✅ **User-friendly Interface** - Easy for everyone to use
+7. ✅ **Cloud Deployment** - Hosted on Vercel with a global CDN
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Project ini terbuka untuk kontribusi.
+Contributions are welcome! This project is open to contributions.
 
 ### How to Contribute
 
@@ -1129,7 +1125,7 @@ This project is **open source** and available for educational purposes.
 
 <div align="center">
 
-### **Tim Asal Masuk**
+### **Team Asal Masuk**
 
 **Telkom University Purwokerto**
 
@@ -1161,23 +1157,23 @@ This project is **open source** and available for educational purposes.
 
 ## 🙏 Acknowledgments
 
-Terima kasih kepada:
+Thank you to:
 
-- **Next.js Team** - Framework React yang powerful
-- **Supabase** - Backend-as-a-Service yang menakjubkan
-- **Tailwind CSS** - CSS framework yang memudahkan styling
-- **Vercel** - Platform deployment yang cepat dan reliable
-- **Kabupaten Banyumas** - Untuk data dan dukungan
-- **Telkom University Purwokerto** - Dukungan akademik dan fasilitas
-- **Tim Juri Lomba** - Kesempatan untuk berpartisipasi
+- **Next.js Team** - A powerful React framework
+- **Supabase** - An amazing Backend-as-a-Service
+- **Tailwind CSS** - A CSS framework that makes styling easier
+- **Vercel** - A fast and reliable deployment platform
+- **Banyumas Regency** - For the data and support
+- **Telkom University Purwokerto** - Academic support and facilities
+- **Competition Judges** - The opportunity to participate
 
 ---
 
 <div align="center">
 
-### 🌟 Made with ❤️ for Kabupaten Banyumas
+### 🌟 Made with ❤️ for Banyumas Regency
 
-**Jelajahi Keindahan Bumi Ngapak**
+**Explore the Beauty of Bumi Ngapak**
 
 [![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Visit_Site-success?style=for-the-badge)](https://sidimas-six.vercel.app)
 [![Admin Panel](https://img.shields.io/badge/🔐_Admin-Login_Here-blue?style=for-the-badge)](https://sidimas-six.vercel.app/admin/login)
@@ -1192,8 +1188,8 @@ Terima kasih kepada:
 
 ---
 
-**© 2025 Tim Asal Masuk - Telkom University Purwokerto**
+**© 2025 Team Asal Masuk - Telkom University Purwokerto**
 
-_Project Lomba - SIDIMAS: Digitalisasi Pariwisata Banyumas_
+_Competition Project - SIDIMAS: Digitalizing Banyumas Tourism_
 
 </div>
