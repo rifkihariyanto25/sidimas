@@ -1,318 +1,71 @@
-'use client'
-
 import Image from 'next/image'
 import GagalMuat from './GagalMuat'
-import { CATEGORIES } from './categories'
+import { KATEGORI, TYPES } from '@/lib/kategori'
 
-export default function BerandaPanel({ loadError, loadDashboardContents, dashboardItems, dashboardCategory, setDashboardCategory, dashboardImagePreview, editingDashboardId, handleDashboardImageChange, handleDashboardSubmit, handleDashboardDelete, handleDashboardEdit, cancelDashboardEdit, isLoading, resetKey, getCategoryData }) {
+export default function BerandaPanel({ loadError, loadDashboardContents, dashboardItems, dashboardCategory, setDashboardCategory, dashboardImagePreview, editingDashboardId, handleDashboardImageChange, handleDashboardSubmit, handleDashboardDelete, handleDashboardEdit, cancelDashboardEdit, isLoading, resetKey }) {
   return (
-          <div className="admin-content-grid" style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 450px), 1fr))',
-            gap: '30px',
-            alignItems: 'start'
-          }}>
-            {/* Form Card - Dashboard */}
-            <div className="admin-form-card" style={{
-              background: 'white',
-              borderRadius: '10px',
-              padding: '32px',
-              border: '1px solid #e2edd5',
-            }}>
-              <div style={{ 
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '24px'
-              }}>
-                <h2 style={{ 
-                  margin: 0,
-                  fontSize: 'clamp(20px, 4vw, 24px)',
-                  fontWeight: '700',
-                  color: '#1f2937',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  flexWrap: 'wrap'
-                }}>
-                  {editingDashboardId ? 'Edit Gambar Beranda' : 'Tambah Gambar Beranda'}
-                </h2>
-                {editingDashboardId && (
-                  <button
-                    type="button"
-                    onClick={cancelDashboardEdit}
-                    style={{
-                      background: '#6b7280',
-                      color: 'white',
-                      border: 'none',
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      fontSize: '14px',
-                      fontWeight: '600',
-                      cursor: 'pointer',
-                      transition: 'background 0.2s'
-                    }}
-                    onMouseEnter={(e) => e.target.style.background = '#4b5563'}
-                    onMouseLeave={(e) => e.target.style.background = '#6b7280'}
-                  >
-                    Batal Edit
-                  </button>
-                )}
-              </div>
-              
-              <form onSubmit={handleDashboardSubmit} style={{ display: 'grid', gap: '20px' }}>
-                <div>
-                  <label htmlFor="beranda-1" style={{ 
-                    display: 'block', 
-                    fontWeight: '600', 
-                    marginBottom: '8px',
-                    color: '#374151',
-                    fontSize: '14px'
-                  }}>
-                    Kategori
-                  </label>
-                  <select id="beranda-1"
-                    value={dashboardCategory}
-                    onChange={(e) => setDashboardCategory(e.target.value)}
-                    style={{
-                      width: '100%',
-                      padding: '14px 16px',
-                      border: '2px solid #e5e7eb',
-                      borderRadius: '12px',
-                      fontSize: '15px',
-                      boxSizing: 'border-box'
-                    }}
-                  >
-                    {CATEGORIES.map(cat => (
-                      <option key={cat.value} value={cat.value}>
-                        {cat.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+    <div className="grid items-start gap-6 xl:grid-cols-2">
+      <section className="rounded-lg border border-daun-100 bg-white p-5 md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-2xl">{editingDashboardId ? 'Edit gambar' : 'Tambah gambar'}</h2>
+          {editingDashboardId && <button type="button" className="tombol-lembut" onClick={cancelDashboardEdit}>Batal edit</button>}
+        </div>
 
-                <div>
-                  <label htmlFor="beranda-2" style={{ 
-                    display: 'block', 
-                    fontWeight: '600', 
-                    marginBottom: '8px',
-                    color: '#374151',
-                    fontSize: '14px'
-                  }}>
-                    Upload Gambar
-                  </label>
-                  <input id="beranda-2"
-                    key={resetKey}
-                    type="file"
-                    accept="image/*"
-                    onChange={handleDashboardImageChange}
-                    style={{
-                      width: '100%',
-                      padding: '14px 16px',
-                      border: '2px dashed #e5e7eb',
-                      borderRadius: '12px',
-                      fontSize: '15px',
-                      boxSizing: 'border-box',
-                      cursor: 'pointer'
-                    }}
-                  />
-                  <p style={{ fontSize: '12px', color: '#6b7280', marginTop: '8px', marginBottom: 0 }}>
-                    Max 5MB • Format: JPG, PNG, WEBP
-                  </p>
-                </div>
-
-                {/* Image Preview */}
-                {dashboardImagePreview && (
-                  <div style={{
-                    position: 'relative',
-                    width: '100%',
-                    height: '200px',
-                    borderRadius: '12px',
-                    overflow: 'hidden',
-                    border: '2px solid #e5e7eb'
-                  }}>
-                    <Image
-                      src={dashboardImagePreview}
-                      alt="Preview"
-                      fill
-                      style={{ objectFit: 'cover' }}
-                    />
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  style={{
-                    background: '#295b12',
-                    color: 'white',
-                    border: 'none',
-                    padding: '16px',
-                    borderRadius: '12px',
-                    fontSize: '16px',
-                    fontWeight: '700',
-                    cursor: isLoading ? 'not-allowed' : 'pointer',
-                    opacity: isLoading ? 0.7 : 1,
-                    transition: 'all 0.2s',
-                    boxShadow: 'none'
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!isLoading) e.target.style.boxShadow = 'none'
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isLoading) e.target.style.boxShadow = 'none'
-                  }}
-                >
-                  {isLoading ? '⏳ Menyimpan...' : editingDashboardId ? 'Update Gambar' : 'Tambah Gambar'}
-                </button>
-              </form>
-            </div>
-
-            {/* List Card - Dashboard */}
-            <div className="admin-list-card" style={{
-              background: 'white',
-              borderRadius: '10px',
-              padding: '32px',
-              border: '1px solid #e2edd5',
-              maxHeight: '700px',
-              overflowY: 'auto'
-            }}>
-              <h2 style={{
-                margin: '0 0 24px 0',
-                fontSize: 'clamp(20px, 4vw, 24px)',
-                fontWeight: '700',
-                color: '#1f2937',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px'
-              }}>
-                <span>Daftar Gambar Beranda</span>
-                <span style={{
-                  background: '#295b12',
-                  color: 'white',
-                  padding: '4px 12px',
-                  borderRadius: '10px',
-                  fontSize: '14px',
-                  fontWeight: '700'
-                }}>
-                  {loadError ? '-' : dashboardItems.length}
-                </span>
-              </h2>
-
-              {loadError ? <GagalMuat onRetry={loadDashboardContents} /> : dashboardItems.length === 0 ? (
-                <div style={{
-                  textAlign: 'center',
-                  padding: '40px 20px',
-                  color: '#6b7280'
-                }}>
-                  <p style={{ margin: 0, fontSize: '15px' }}>
-                    Belum ada gambar beranda
-                  </p>
-                </div>
-        ) : (
-                <div style={{ display: 'grid', gap: '16px' }}>
-                  {dashboardItems.map((item) => (
-                    <div
-                      key={item.id}
-                      style={{
-                        background: '#f9fafb',
-                        border: '2px solid #e5e7eb',
-                        borderRadius: '10px',
-                        padding: '16px',
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        gap: '16px',
-                        alignItems: 'center'
-                      }}
-                    >
-                      {/* Image Thumbnail */}
-                      <div style={{
-                        position: 'relative',
-                        width: '80px',
-                        height: '80px',
-                        flexShrink: 0,
-                        borderRadius: '12px',
-                        overflow: 'hidden',
-                        border: '2px solid #d1d5db'
-                      }}>
-                        <Image
-                          src={item.gambar_url}
-                          alt={item.kategori}
-                          fill
-                          style={{ objectFit: 'cover' }}
-                        />
-                      </div>
-
-                      {/* Info */}
-                      <div style={{ flex: 1 }}>
-                        <div style={{
-                          display: 'inline-block',
-                          background: getCategoryData(item.kategori).gradient,
-                          color: 'white',
-                          padding: '4px 12px',
-                          borderRadius: '8px',
-                          fontSize: '13px',
-                          fontWeight: '600',
-                          marginBottom: '4px'
-                        }}>
-                          {getCategoryData(item.kategori).label}
-                        </div>
-                        <div style={{
-                          fontSize: '12px',
-                          color: '#6b7280'
-                        }}>
-                          {new Date(item.created_at).toLocaleDateString('id-ID', {
-                            day: 'numeric',
-                            month: 'long',
-                            year: 'numeric'
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Action Buttons */}
-                      <div style={{ display: 'flex', gap: '8px' }}>
-                        <button
-                          onClick={() => handleDashboardEdit(item)}
-                          style={{
-                            background: '#295b12',
-                            color: 'white',
-                            border: 'none',
-                            padding: '8px 12px',
-                            borderRadius: '8px',
-                            fontSize: '14px',
-                            fontWeight: '600',
-                            cursor: 'pointer',
-                            transition: 'all 0.2s'
-                          }}
-                          onMouseEnter={(e) => e.target.style.background = '#17330b'}
-                          onMouseLeave={(e) => e.target.style.background = '#295b12'}
-                        >
-                          Edit
-                        </button>
-                        <button
-                          onClick={() => handleDashboardDelete(item.id)}
-                          style={{
-                            background: '#b91c1c',
-                            color: 'white',
-                            border: 'none',
-                            padding: '8px 12px',
-                            borderRadius: '8px',
-                            fontSize: '14px',
-                            fontWeight: '600',
-                            cursor: 'pointer',
-                            transition: 'all 0.2s'
-                          }}
-                          onMouseEnter={(e) => e.target.style.background = '#dc2626'}
-                          onMouseLeave={(e) => e.target.style.background = '#b91c1c'}
-                        >
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+        <form onSubmit={handleDashboardSubmit} className="mt-6 grid gap-5">
+          <div>
+            <label htmlFor="beranda-1" className="font-bold">Kategori</label>
+            <select id="beranda-1" value={dashboardCategory} onChange={(e) => setDashboardCategory(e.target.value)} className="isian">
+              {TYPES.map((type) => <option key={type} value={type}>{KATEGORI[type].label}</option>)}
+            </select>
           </div>
+
+          <div>
+            {/* The ring shows on the label because the input itself is hidden. */}
+            <label className="tombol-lembut w-full cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-daun-900">
+              Unggah gambar
+              <input key={resetKey} type="file" accept="image/*" onChange={handleDashboardImageChange} className="sr-only" />
+            </label>
+            <p className="mt-2 text-sm text-neutral-700">Maks. 5 MB per foto. JPG, PNG, atau WebP.</p>
+          </div>
+
+          {dashboardImagePreview && (
+            <div className="relative h-52 overflow-hidden rounded-lg">
+              <Image src={dashboardImagePreview} alt="Foto yang akan disimpan" fill sizes="600px" className="object-cover" />
+            </div>
+          )}
+
+          <button type="submit" disabled={isLoading} className="tombol disabled:opacity-60">
+            {isLoading ? 'Menyimpan...' : editingDashboardId ? 'Simpan perubahan' : 'Tambah gambar'}
+          </button>
+        </form>
+      </section>
+
+      <section className="rounded-lg border border-daun-100 bg-white p-5 md:p-8">
+        <h2 className="text-2xl">Daftar gambar beranda{!loadError && ` (${dashboardItems.length})`}</h2>
+        <div className="mt-6">
+          {loadError ? <GagalMuat onRetry={loadDashboardContents} /> : dashboardItems.length === 0 ? (
+            <p>Belum ada gambar beranda. Unggah satu lewat formulir di halaman ini.</p>
+          ) : (
+            <ul className="grid gap-4">
+              {dashboardItems.map((item) => (
+                <li key={item.id} className="flex flex-wrap items-center gap-4 border-t border-daun-100 pt-4">
+                  <Image src={item.gambar_url} alt={`Gambar beranda ${item.kategori}`} width={96} height={96} className="h-20 w-20 rounded-lg object-cover" />
+                  <div className="flex-1">
+                    <p className="font-bold text-daun-900">{KATEGORI[item.kategori].label}</p>
+                    <p className="text-sm text-neutral-700">
+                      {new Date(item.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button type="button" className="tombol-lembut" onClick={() => handleDashboardEdit(item)}>Edit</button>
+                    <button type="button" className="tombol-hapus" onClick={() => handleDashboardDelete(item.id)}>Hapus</button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    </div>
   )
 }

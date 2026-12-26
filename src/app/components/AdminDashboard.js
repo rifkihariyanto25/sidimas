@@ -8,12 +8,13 @@ import useBeranda from './admin/useBeranda'
 import Sidebar from './admin/Sidebar'
 import BerandaPanel from './admin/BerandaPanel'
 import KontenPanel from './admin/KontenPanel'
-import { CATEGORIES } from './admin/categories'
-
+import { KATEGORI } from '@/lib/kategori'
 
 export default function AdminDashboard() {
   const router = useRouter()
-  const beranda = useBeranda()
+  const [message, setMessage] = useState(null)
+  const showMessage = (text, failed = false) => setMessage({ text, failed })
+  const beranda = useBeranda(showMessage)
   const { dashboardItems } = beranda
   const [items, setItems] = useState([])
   const [loadError, setLoadError] = useState(false)
@@ -32,7 +33,7 @@ export default function AdminDashboard() {
 
   // On a phone the menu covers the page, so it starts closed.
   useEffect(() => {
-    const closeOnPhone = () => window.innerWidth <= 768 && setIsSidebarOpen(false)
+    const closeOnPhone = () => window.innerWidth < 768 && setIsSidebarOpen(false)
     const onEscape = (e) => e.key === 'Escape' && closeOnPhone()
     closeOnPhone()
     window.addEventListener('keydown', onEscape)
@@ -91,14 +92,14 @@ export default function AdminDashboard() {
     
     
     if (files.length > remainingSlots) {
-      alert(`Maksimal ${remainingSlots} gambar lagi (Total maksimal 5 gambar)`)
+      showMessage(`Paling banyak 5 foto. Sisa tempat: ${remainingSlots}.`, true)
       return
     }
     
     const maxSize = 5 * 1024 * 1024 // 5MB
     const oversizedFiles = files.filter(file => file.size > maxSize)
     if (oversizedFiles.length > 0) {
-      alert('Beberapa file melebihi 5MB. Silakan pilih file yang lebih kecil.')
+      showMessage('Ada foto yang lebih dari 5 MB. Pilih foto yang lebih kecil.', true)
       return
     }
     
@@ -223,7 +224,7 @@ export default function AdminDashboard() {
           ))
         }
 
-        alert('Konten berhasil diupdate!')
+        showMessage('Perubahan tersimpan.')
         cancelEdit()
       } else {
         const newItem = {
@@ -248,7 +249,7 @@ export default function AdminDashboard() {
           setItems(prev => [insertedItem, ...prev])
         }
 
-        alert('Konten berhasil ditambahkan!')
+        showMessage('Konten ditambahkan.')
         
         setTitle('')
         setSubtitle('')
@@ -259,19 +260,19 @@ export default function AdminDashboard() {
       }
     } catch (error) {
       console.error('Error saving content:', error.message)
-      alert('Gagal menyimpan konten: ' + error.message)
+      showMessage('Gagal menyimpan: ' + error.message, true)
     } finally {
       setIsLoading(false)
     }
   }
 
   async function handleDelete(id) {
-    if (!confirm('Yakin ingin menghapus konten ini?')) return
+    if (!confirm('Hapus konten ini? Tindakan ini tidak bisa dibatalkan.')) return
 
     try {
       const item = items.find(i => i.id === id)
       if (!item) {
-        alert('Konten tidak ditemukan!')
+        showMessage('Konten tidak ditemukan.', true)
         return
       }
       
@@ -287,23 +288,11 @@ export default function AdminDashboard() {
       if (!data.length) throw new Error('konten tidak ditemukan atau akun ini tidak berhak menghapusnya.')
 
       setItems(prev => prev.filter(item => item.id !== id))
-      alert('Konten berhasil dihapus!')
+      showMessage('Konten dihapus.')
     } catch (error) {
       console.error('Error deleting content:', error.message)
-      alert('Gagal menghapus konten: ' + error.message)
+      showMessage('Gagal menghapus: ' + error.message, true)
     }
-  }
-
-  const getCategoryData = (cat) => {
-    if (cat === 'dashboard') {
-      return {
-        value: 'dashboard',
-        label: 'Gambar Beranda',
-        color: '#295b12',
-        gradient: '#295b12'
-      }
-    }
-    return CATEGORIES.find(c => c.value === cat) || CATEGORIES[0]
   }
 
   async function handleKeluar() {
@@ -312,195 +301,58 @@ export default function AdminDashboard() {
   }
 
   function handlePageChange(page) {
-    if (window.innerWidth <= 768) setIsSidebarOpen(false)
+    if (window.innerWidth < 768) setIsSidebarOpen(false)
     if (page === activePage) return
     if (isEditMode && !confirm('Perubahan belum disimpan. Pindah halaman dan batalkan edit?')) return
     cancelEdit()
+    setMessage(null)
     setActivePage(page)
     setCategory(page)
   }
 
   // Nothing is rendered until the session is confirmed.
-  if (!adminEmail) return <p style={{ padding: 24 }}>Memeriksa sesi admin...</p>
+  if (!adminEmail) return <p className="p-6">Memeriksa sesi admin...</p>
+
+  const label = activePage === 'dashboard' ? 'gambar beranda' : KATEGORI[activePage].label.toLowerCase()
 
   return (
-    <>
-      <style jsx global>{`
-        /* Media Queries for Responsive Design */
-        @media (max-width: 768px) {
-          .admin-sidebar {
-            width: ${isSidebarOpen ? '280px' : '0'} !important;
-            transform: translateX(${isSidebarOpen ? '0' : '-100%'});
-            visibility: ${isSidebarOpen ? 'visible' : 'hidden'};
-            padding-top: 72px;
-          }
-          .admin-main-content {
-            margin-left: 0 !important;
-            padding: 80px 16px 16px !important;
-          }
-          .admin-content-grid {
-            grid-template-columns: 1fr !important;
-          }
-          .mobile-menu-toggle {
-            display: flex !important;
-          }
-          .admin-form-card, .admin-list-card {
-            padding: 20px !important;
-          }
-          .admin-image-grid {
-            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)) !important;
-          }
-          .item-card-content {
-            flex-direction: column !important;
-          }
-          .item-card-buttons {
-            flex-direction: row !important;
-            width: 100%;
-            justify-content: flex-end !important;
-          }
-          .item-images-grid {
-            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)) !important;
-          }
-        }
-
-        @media (min-width: 769px) and (max-width: 1024px) {
-          .admin-sidebar {
-            width: ${isSidebarOpen ? '240px' : '70px'} !important;
-          }
-          .admin-main-content {
-            margin-left: ${isSidebarOpen ? '240px' : '70px'} !important;
-            padding: 24px !important;
-          }
-          .admin-content-grid {
-            grid-template-columns: 1fr !important;
-          }
-          .item-images-grid {
-            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)) !important;
-          }
-        }
-
-        @media (min-width: 1025px) and (max-width: 1366px) {
-          .admin-content-grid {
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)) !important;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .admin-content-grid {
-            grid-template-columns: 1fr !important;
-            gap: 20px !important;
-          }
-          .admin-form-card, .admin-list-card {
-            padding: 16px !important;
-          }
-          .admin-main-content {
-            padding: 80px 12px 12px !important;
-          }
-        }
-
-        /* Mobile Menu Toggle Button (hidden on desktop) */
-        .mobile-menu-toggle {
-          display: none;
-          position: fixed;
-          top: 16px;
-          left: 16px;
-          z-index: 1001;
-          background: #295b12;
-          color: white;
-          border: none;
-          padding: 0 14px;
-          height: 48px;
-          border-radius: 12px;
-          cursor: pointer;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-          align-items: center;
-          justify-content: center;
-          font-size: 16px; font-weight: 700;
-        }
-
-        /* Overlay for mobile sidebar */
-        .sidebar-overlay {
-          display: none;
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: rgba(0,0,0,0.5);
-          z-index: 999;
-        }
-
-        @media (max-width: 768px) {
-          .sidebar-overlay {
-            display: ${isSidebarOpen ? 'block' : 'none'};
-          }
-        }
-      `}</style>
-
-      {/* Mobile Menu Toggle Button */}
-      <button 
-        className="mobile-menu-toggle"
+    <div className="min-h-screen bg-daun-50">
+      <button
+        type="button"
+        className="tombol fixed left-4 top-4 z-50 md:hidden"
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
         aria-expanded={isSidebarOpen}
+        aria-controls="menu-admin"
       >
         {isSidebarOpen ? 'Tutup' : 'Menu'}
       </button>
+      {isSidebarOpen && <div className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={() => setIsSidebarOpen(false)} />}
 
-      {/* Sidebar Overlay for Mobile */}
-      <div 
-        className="sidebar-overlay"
-        onClick={() => setIsSidebarOpen(false)}
-      />
+      <Sidebar dashboardCount={beranda.loadError ? '-' : dashboardItems.length} items={items} loadError={loadError} adminEmail={adminEmail} activePage={activePage} isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} handleKeluar={handleKeluar} handlePageChange={handlePageChange} />
 
-      <div style={{
-        display: 'flex',
-        minHeight: '100vh',
-        background: '#f3f4f6'
-      }}>
-        <Sidebar dashboardCount={beranda.loadError ? '-' : dashboardItems.length} items={items} loadError={loadError} adminEmail={adminEmail} activePage={activePage} isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} handleKeluar={handleKeluar} handlePageChange={handlePageChange} />
+      <main className={`px-4 pb-10 pt-24 transition-[margin] md:p-8 ${isSidebarOpen ? 'md:ml-72' : 'md:ml-24'}`}>
+        <h1 className="text-3xl">Kelola {label}</h1>
+        <p className="mt-2 max-w-[70ch]">
+          Perubahan di panel ini belum tampil di situs. Halaman publik memakai isi di src/lib/data-konten.js.
+        </p>
 
-      {/* Main Content */}
-      <div className="admin-main-content" style={{
-        marginLeft: isSidebarOpen ? '280px' : '80px',
-        flex: 1,
-        transition: 'margin-left 0.3s ease',
-        padding: '30px',
-        minHeight: '100vh'
-      }}>
-        {/* Header */}
-        <div style={{
-          marginBottom: '30px'
-        }}>
-          <h1 style={{
-            margin: '0 0 8px 0',
-            fontSize: 'clamp(24px, 5vw, 32px)',
-            fontWeight: '800',
-            color: '#1f2937',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '12px',
-            flexWrap: 'wrap'
-          }}>
-            <span>Kelola {getCategoryData(activePage).label}</span>
-          </h1>
-          <p style={{
-            margin: 0,
-            fontSize: 'clamp(13px, 2vw, 15px)',
-            color: '#6b7280'
-          }}>
-            {activePage === 'dashboard' ? 'Foto yang tampil di halaman beranda, empat terbaru per kategori.' : `Isi halaman ${getCategoryData(activePage).label.toLowerCase()} di situs.`}
-          </p>
+        <div role="status" className="sticky top-20 z-20 md:top-4">
+          {message && (
+            <div className={`mt-4 flex items-center justify-between gap-4 rounded-lg border-2 px-4 py-2 font-semibold ${message.failed ? 'border-red-800 bg-red-50 text-red-800' : 'border-daun-700 bg-daun-100 text-daun-900'}`}>
+              <p>{message.text}</p>
+              <button type="button" className="min-h-[44px] shrink-0 px-2 underline" onClick={() => setMessage(null)}>Tutup</button>
+            </div>
+          )}
         </div>
 
-        {/* Conditional Content - Dashboard atau Kategori Konten */}
-        {activePage === 'dashboard' ? (
-          <BerandaPanel {...beranda} getCategoryData={getCategoryData} />
-        ) : (
-          <KontenPanel loadError={loadError} loadContents={loadContents} items={items} title={title} setTitle={setTitle} subtitle={subtitle} setSubtitle={setSubtitle} description={description} setDescription={setDescription} funfact={funfact} setFunfact={setFunfact} isLoading={isLoading} imagePreviews={imagePreviews} isEditMode={isEditMode} activePage={activePage} handleMultipleImageChange={handleMultipleImageChange} removeImage={removeImage} clearAllImages={clearAllImages} handleEdit={handleEdit} cancelEdit={cancelEdit} handleSubmit={handleSubmit} handleDelete={handleDelete} getCategoryData={getCategoryData} />
-        )}
-        {/* End of Conditional Content */}
-      </div>
+        <div className="mt-6">
+          {activePage === 'dashboard' ? (
+            <BerandaPanel {...beranda} />
+          ) : (
+            <KontenPanel loadError={loadError} loadContents={loadContents} items={items.filter((item) => item.kategori === activePage)} label={label} title={title} setTitle={setTitle} subtitle={subtitle} setSubtitle={setSubtitle} description={description} setDescription={setDescription} funfact={funfact} setFunfact={setFunfact} isLoading={isLoading} imagePreviews={imagePreviews} isEditMode={isEditMode} handleMultipleImageChange={handleMultipleImageChange} removeImage={removeImage} clearAllImages={clearAllImages} handleEdit={handleEdit} cancelEdit={cancelEdit} handleSubmit={handleSubmit} handleDelete={handleDelete} />
+          )}
+        </div>
+      </main>
     </div>
-    </>
   )
 }

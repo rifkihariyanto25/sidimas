@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 
 // Images of the home page slider (table `konten`).
-export default function useBeranda() {
+export default function useBeranda(showMessage) {
   const [isLoading, setIsLoading] = useState(false)
   const [resetKey, setResetKey] = useState(0)
   const [dashboardItems, setDashboardItems] = useState([])
@@ -41,7 +41,7 @@ export default function useBeranda() {
 
     const maxSize = 5 * 1024 * 1024
     if (file.size > maxSize) {
-      alert('File melebihi 5MB. Silakan pilih file yang lebih kecil.')
+      showMessage('Ukuran foto lebih dari 5 MB. Pilih foto yang lebih kecil.', true)
       return
     }
 
@@ -58,7 +58,7 @@ export default function useBeranda() {
     e.preventDefault()
     
     if (!dashboardImageFile && !editingDashboardId) {
-      alert('Pilih gambar terlebih dahulu!')
+      showMessage('Pilih foto terlebih dahulu.', true)
       return
     }
 
@@ -81,7 +81,7 @@ export default function useBeranda() {
 
         if (uploadError) {
           console.error('Upload error:', uploadError)
-          throw new Error(`Gagal upload gambar: ${uploadError.message}. Pastikan bucket 'images' sudah dibuat di Supabase Storage.`)
+          throw new Error(`Foto gagal diunggah: ${uploadError.message}. Pastikan bucket 'images' sudah dibuat di Supabase Storage.`)
         }
 
         const { data: { publicUrl } } = supabase.storage
@@ -105,7 +105,7 @@ export default function useBeranda() {
 
         if (error) throw error
         if (!data.length) throw new Error('gambar tidak ditemukan atau akun ini tidak berhak mengubahnya.')
-        alert('Konten beranda berhasil diupdate!')
+        showMessage('Perubahan gambar beranda tersimpan.')
       } else {
         const { error } = await supabase
           .from('konten')
@@ -115,7 +115,7 @@ export default function useBeranda() {
           }])
 
         if (error) throw error
-        alert('Konten beranda berhasil ditambahkan!')
+        showMessage('Gambar beranda ditambahkan.')
       }
 
       setDashboardCategory('wisata')
@@ -128,14 +128,14 @@ export default function useBeranda() {
 
     } catch (error) {
       console.error('Error:', error)
-      alert('Gagal menyimpan konten: ' + error.message)
+      showMessage('Gagal menyimpan: ' + error.message, true)
     } finally {
       setIsLoading(false)
     }
   }
 
   async function handleDashboardDelete(id) {
-    if (!confirm('Yakin ingin menghapus konten ini?')) return
+    if (!confirm('Hapus gambar ini? Tindakan ini tidak bisa dibatalkan.')) return
 
     try {
       const { data, error } = await supabase
@@ -147,11 +147,11 @@ export default function useBeranda() {
       if (error) throw error
       if (!data.length) throw new Error('gambar tidak ditemukan atau akun ini tidak berhak menghapusnya.')
 
-      alert('Konten berhasil dihapus!')
+      showMessage('Gambar beranda dihapus.')
       await loadDashboardContents()
     } catch (error) {
       console.error('Error:', error)
-      alert('Gagal menghapus konten: ' + error.message)
+      showMessage('Gagal menghapus: ' + error.message, true)
     }
   }
 
