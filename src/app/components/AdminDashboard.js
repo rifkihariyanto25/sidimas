@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase, isAdmin } from '@/lib/supabase'
+import { toImages } from '@/lib/konten'
 import useBeranda from './admin/useBeranda'
 import Sidebar from './admin/Sidebar'
 import BerandaPanel from './admin/BerandaPanel'
@@ -21,9 +22,7 @@ export default function AdminDashboard() {
   const [description, setDescription] = useState('')
   const [funfact, setFunfact] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const [filterCategory, setFilterCategory] = useState('all')
   const [adminEmail, setAdminEmail] = useState('')
-  const [imageFiles, setImageFiles] = useState([])
   const [imagePreviews, setImagePreviews] = useState([])
   const [editingId, setEditingId] = useState(null)
   const [isEditMode, setIsEditMode] = useState(false)
@@ -34,8 +33,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (window.innerWidth <= 768) setIsSidebarOpen(false)
   }, [])
-  const prevActivePageRef = useRef('dashboard')
-  
+
   useEffect(() => {
     const check = (session) => {
       if (isAdmin(session?.user)) setAdminEmail(session.user.email)
@@ -52,22 +50,6 @@ export default function AdminDashboard() {
   useEffect(() => {
     loadContents()
   }, [])
-
-  useEffect(() => {
-    if (prevActivePageRef.current !== activePage) {
-      
-      if (!isEditMode) {
-        setTitle('')
-        setSubtitle('')
-        setDescription('')
-        setFunfact('')
-        clearAllImages()
-        setCategory(activePage)
-      }
-      
-      prevActivePageRef.current = activePage
-    }
-  }, [activePage, isEditMode])
 
   async function loadContents() {
     try {
@@ -113,10 +95,6 @@ export default function AdminDashboard() {
       return
     }
     
-    const newFiles = [...imageFiles, ...files]
-    setImageFiles(newFiles)
-    
-    
     files.forEach(file => {
       const reader = new FileReader()
       reader.onloadend = () => {
@@ -134,12 +112,10 @@ export default function AdminDashboard() {
   }
 
   function removeImage(index) {
-    setImageFiles(prev => prev.filter((_, i) => i !== index))
     setImagePreviews(prev => prev.filter((_, i) => i !== index))
   }
 
   function clearAllImages() {
-    setImageFiles([])
     setImagePreviews([])
   }
 
@@ -156,17 +132,12 @@ export default function AdminDashboard() {
     setDescription(item.deskripsi || '')
     setFunfact(item.funfact || '')
     
-    if (item.gambar_url) {
-      const urls = item.gambar_url.split('|||').filter(url => url.trim())
-      
-      const previews = urls.map((url, index) => ({
-        url: url.trim(),
-        file: null,
-        name: `Gambar ${index + 1}`,
-        isExisting: true
-      }))
-      setImagePreviews(previews)
-    }
+    setImagePreviews(toImages(item.gambar_url).map((url, index) => ({
+      url,
+      file: null,
+      name: `Gambar ${index + 1}`,
+      isExisting: true
+    })))
     
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -195,9 +166,7 @@ export default function AdminDashboard() {
         .filter(preview => preview.isExisting)
         .map(preview => preview.url)
 
-      const newFiles = imageFiles.filter((_, index) => 
-        !imagePreviews[index]?.isExisting
-      )
+      const newFiles = imagePreviews.filter(preview => !preview.isExisting).map(preview => preview.file)
 
       for (const file of newFiles) {
         const fileExt = file.name.split('.').pop()
@@ -238,6 +207,7 @@ export default function AdminDashboard() {
           .select()
 
         if (error) throw error
+        if (!data.length) throw new Error('konten tidak ditemukan atau akun ini tidak berhak mengubahnya.')
 
         if (data && data[0]) {
           const updatedItem = { ...data[0], kategori: category }
@@ -300,12 +270,14 @@ export default function AdminDashboard() {
       
       const tableName = getTableName(item.kategori)
       
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from(tableName)
         .delete()
         .eq('id', id)
+        .select('id')
 
       if (error) throw error
+      if (!data.length) throw new Error('konten tidak ditemukan atau akun ini tidak berhak menghapusnya.')
 
       setItems(prev => prev.filter(item => item.id !== id))
       alert('Konten berhasil dihapus!')
@@ -333,18 +305,12 @@ export default function AdminDashboard() {
   }
 
   function handlePageChange(page) {
+    if (window.innerWidth <= 768) setIsSidebarOpen(false)
+    if (page === activePage) return
+    if (isEditMode && !confirm('Perubahan belum disimpan. Pindah halaman dan batalkan edit?')) return
+    cancelEdit()
     setActivePage(page)
     setCategory(page)
-    setFilterCategory(page)
-    if (window.innerWidth <= 768) {
-      setIsSidebarOpen(false)
-    }
-    if (!isEditMode) {
-      setTitle('')
-      setSubtitle('')
-      setDescription('')
-      clearAllImages()
-    }
   }
 
   // Nothing is rendered until the session is confirmed.

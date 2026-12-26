@@ -94,12 +94,14 @@ export default function useBeranda() {
           ...(imageUrl && { gambar_url: imageUrl })
         }
 
-        const { error } = await supabase
+        const { data, error } = await supabase
           .from('konten')
           .update(updateData)
           .eq('id', editingDashboardId)
+          .select('id')
 
         if (error) throw error
+        if (!data.length) throw new Error('gambar tidak ditemukan atau akun ini tidak berhak mengubahnya.')
         alert('Konten beranda berhasil diupdate!')
       } else {
         const { error } = await supabase
@@ -133,12 +135,14 @@ export default function useBeranda() {
     if (!confirm('Yakin ingin menghapus konten ini?')) return
 
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('konten')
         .delete()
         .eq('id', id)
+        .select('id')
 
       if (error) throw error
+      if (!data.length) throw new Error('gambar tidak ditemukan atau akun ini tidak berhak menghapusnya.')
 
       alert('Konten berhasil dihapus!')
       await loadDashboardContents()

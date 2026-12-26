@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { toImages } from '@/lib/konten'
 
 export default function KontenPanel({ items, title, setTitle, subtitle, setSubtitle, description, setDescription, funfact, setFunfact, isLoading, imagePreviews, isEditMode, activePage, handleMultipleImageChange, removeImage, clearAllImages, handleEdit, cancelEdit, handleSubmit, handleDelete, getCategoryData }) {
   return (
@@ -506,10 +507,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                 {items.filter(item => item.kategori === activePage).map(item => {
                   const catData = getCategoryData(item.kategori)
                   
-                  let imageUrls = []
-                  if (item.gambar_url) {
-                    imageUrls = item.gambar_url.split('|||').filter(url => url.trim()).map(url => url.trim())
-                  }
+                  const imageUrls = toImages(item.gambar_url)
                   
                   return (
                     <div
