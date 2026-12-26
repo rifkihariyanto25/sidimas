@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <>
-      <a href="#isi" className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:bg-white focus:p-3">
+      <a href="#isi" className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:z-[60] focus-visible:bg-white focus-visible:p-3">
         Lewati ke isi
       </a>
       <header className="border-b border-daun-100 bg-white md:sticky md:top-0 md:z-40">
@@ -40,7 +40,7 @@ export default function Navbar() {
                         active ? 'bg-daun-700 text-white' : 'text-daun-900 hover:bg-daun-100'
                       }`}
                     >
-                      <Ikon nama={icon} className="h-6 w-6 md:hidden" />
+                      <Ikon nama={icon} className={`h-6 w-6 md:hidden ${active ? 'membal' : ''}`} />
                       {label}
                     </Link>
                   </li>

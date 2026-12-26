@@ -6,7 +6,7 @@ import { KATEGORI } from '@/lib/kategori'
 export default function KontenCard({ item, showType, large, dark }) {
   const photo = item.images[0]
   return (
-    <article className="group relative flex h-full flex-col">
+    <article className="kartu group relative flex h-full flex-col">
       <Foto
         src={photo?.src}
         position={photo?.position}

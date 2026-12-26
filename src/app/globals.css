@@ -38,3 +38,34 @@
   /* Lumbon (taro leaf), a Banyumas batik motif. */
   .lumbon { background-image: url('/lumbon.svg'); background-size: 120px 90px; }
 }
+
+/* Gerak. Tidak ada yang berulang terus, dan semuanya diam kalau perangkat meminta gerak dikurangi. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Saat halaman dibuka: foto terbuka dari atas ke bawah. */
+  .buka { animation: buka 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: var(--tunda, 0s); }
+  .buka img { animation: mengecil 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: inherit; }
+  /* Setelah dipencet: isi baru masuk, titik peta beriak sekali, ikon menu membal. */
+  .muncul { animation: muncul 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .riak::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: theme('colors.kunyit.DEFAULT'); animation: riak 0.7s ease-out forwards; z-index: -1; }
+  .membal { animation: membal 0.4s cubic-bezier(0.3, 1.6, 0.6, 1); }
+
+  /* Mengikuti guliran. Peramban yang belum mendukung menampilkan posisi akhirnya. */
+  @supports (animation-timeline: view()) {
+    .kartu { view-timeline: --kartu; animation: naik linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    li:nth-child(even) > .kartu, .kartu:nth-child(even) { animation-range: entry 0% entry 110%; }
+    .kartu img { animation: mengecil linear backwards; animation-timeline: --kartu; animation-range: entry 0% cover 45%; }
+    .peta { view-timeline: --peta; }
+    .peta button > span { animation: tancap linear backwards; animation-timeline: --peta; animation-range: entry calc(35% + var(--urutan) * 7%) entry calc(60% + var(--urutan) * 7%); }
+    .motif-gerak { inset-block: -90px; animation: motif linear; animation-timeline: view(); }
+    .maskot { animation: maskot linear backwards; animation-timeline: view(); animation-range: entry 0% cover 40%; transform-origin: bottom; }
+  }
+}
+@keyframes buka { from { clip-path: inset(0 0 60% 0 round 16px); } to { clip-path: inset(0 0 0 0 round 16px); } }
+@keyframes mengecil { from { scale: 1.2; } }
+@keyframes muncul { from { opacity: 0; translate: 0 20px; } }
+@keyframes riak { from { opacity: 0.8; } to { opacity: 0; scale: 2.6; } }
+@keyframes membal { from { scale: 0.7; } }
+@keyframes naik { from { translate: 0 56px; } }
+@keyframes tancap { from { scale: 0; } }
+@keyframes motif { from { translate: 0 -80px; } to { translate: 0 80px; } }
+@keyframes maskot { from { translate: 0 55%; rotate: -8deg; } }

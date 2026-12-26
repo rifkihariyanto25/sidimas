@@ -33,13 +33,13 @@ export default function Home() {
               </form>
             </div>
             <div className="grid h-60 grid-cols-3 grid-rows-2 gap-2 md:h-[460px] md:gap-3">
-              <div className="relative col-span-2 row-span-2 overflow-hidden rounded-2xl">
+              <div className="buka relative col-span-2 row-span-2 overflow-hidden rounded-2xl">
                 <Image src="/tarilengger23.webp" alt="Penari lengger berselendang merah menari bersama penari lain" fill priority sizes="(min-width: 768px) 33vw, 66vw" className="object-cover object-[52%_30%]" />
               </div>
-              <div className="relative overflow-hidden rounded-2xl">
+              <div className="buka relative overflow-hidden rounded-2xl" style={{ '--tunda': '120ms' }}>
                 <Image src="/konten/baturraden.webp" alt="Air terjun di Lokawisata Baturraden" fill sizes="(min-width: 768px) 17vw, 33vw" className="object-cover object-right" />
               </div>
-              <div className="relative overflow-hidden rounded-2xl">
+              <div className="buka relative overflow-hidden rounded-2xl" style={{ '--tunda': '240ms' }}>
                 <Image src="/konten/mendoan.webp" alt="Mendoan dengan cabai rawit" fill sizes="(min-width: 768px) 17vw, 33vw" className="object-cover" />
               </div>
             </div>
@@ -50,9 +50,9 @@ export default function Home() {
         <SorotanKategori type="kuliner" />
         <SorotanKategori type="budaya" />
 
-        <section className="overflow-hidden bg-kunyit">
+        <section className="overflow-clip bg-kunyit">
           <div className="wadah grid items-end gap-6 pt-10 md:grid-cols-[1fr_2fr] md:gap-12">
-            <Image src="/Group-86.webp" alt="Maskot SIDimas berbaju lurik dan bercelana batik kawung" width={922} height={1130} sizes="300px" className="order-last mx-auto w-52 md:order-none md:w-72" />
+            <Image src="/Group-86.webp" alt="Maskot SIDimas berbaju lurik dan bercelana batik kawung" width={922} height={1130} sizes="300px" className="maskot order-last mx-auto w-52 md:order-none md:w-72" />
             <div className="self-center pb-2 md:pb-10">
               <h2 className="text-3xl md:text-5xl">Ayo kunjungi dan jelajahi Banyumas</h2>
               <p className="mt-4 max-w-lg text-lg text-daun-900">

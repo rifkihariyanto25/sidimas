@@ -9,7 +9,7 @@ export default function GaleriKonten({ title, images }) {
 
   return (
     <>
-      <Foto src={photo?.src} position={photo?.position} alt={photo?.alt || title} className="aspect-[3/2] w-full md:aspect-[4/5] md:max-h-[640px] md:rounded-2xl" sizes="(min-width: 768px) 55vw, 100vw" />
+      <Foto key={active} src={photo?.src} position={photo?.position} alt={photo?.alt || title} className="buka aspect-[3/2] w-full md:aspect-[4/5] md:max-h-[640px] md:rounded-2xl" sizes="(min-width: 768px) 55vw, 100vw" />
       {photo?.kredit && (
         <a href={photo.tautan} target="_blank" rel="noreferrer" className="tautan ml-5 inline-flex min-h-[44px] items-center text-sm md:ml-0">
           Foto: {photo.kredit} (dipotong)
