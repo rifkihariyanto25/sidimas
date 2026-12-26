@@ -2,8 +2,9 @@ import KategoriPage from '../components/KategoriPage'
 import PetaTitik from '../components/PetaTitik'
 import Rekomendasi from '../components/Rekomendasi'
 import { KATEGORI } from '@/lib/kategori'
+import { metaHalaman } from '@/lib/seo'
 
-export const metadata = { title: KATEGORI.wisata.judul, description: KATEGORI.wisata.ringkas }
+export const metadata = metaHalaman({ judul: KATEGORI.wisata.judul, deskripsi: KATEGORI.wisata.deskripsi, alamat: '/wisata', foto: KATEGORI.wisata.foto })
 
 const PLACES = [
   { name: 'Baturraden', id: 'baturraden', text: 'Kawasan wisata alam di lereng Gunung Slamet dengan udara sejuk, curug, dan pemandian air panas.' },

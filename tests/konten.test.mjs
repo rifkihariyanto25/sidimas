@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { toImages, searchItems, searchNear } from '../src/lib/konten.js'
+import { toImages, searchItems, searchNear, ringkasan, deskripsiPencarian } from '../src/lib/konten.js'
 import { KONTEN } from '../src/lib/data-konten.js'
 import { TITIK } from '../src/lib/peta.js'
 import { TYPES } from '../src/lib/kategori.js'
@@ -38,4 +38,12 @@ test('setiap tempat wisata ada di tepat satu titik peta, dan semua isi titik dik
   assert.equal(new Set(isi).size, isi.length)
   assert.deepEqual(isi.filter((id) => !KONTEN.some((item) => item.id === id)), [])
   assert.deepEqual(KONTEN.filter((item) => item.type === 'wisata' && !isi.includes(item.id)).map((item) => item.id), [])
+})
+
+test('ringkasan berisi kalimat utuh dan cukup pendek untuk hasil pencarian', () => {
+  assert.equal(ringkasan('Satu. Dua dua.\n\nTiga tiga tiga.', 15), 'Satu. Dua dua.')
+  for (const item of KONTEN) {
+    const teks = deskripsiPencarian(item)
+    assert.ok(teks.endsWith('.') && teks.length >= 50 && teks.length <= 170, `${item.id}: ${teks.length} ${teks}`)
+  }
 })

@@ -44,7 +44,7 @@ export default function PetaTitik() {
           </div>
         </div>
         <div>
-          <h3 role="status" className="text-2xl md:text-3xl">
+          <h3 aria-live="polite" className="text-2xl md:text-3xl">
             {aktif.nama} <span className="text-base font-semibold text-neutral-700">{tempat.length} pilihan</span>
           </h3>
           <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-7 md:gap-6">

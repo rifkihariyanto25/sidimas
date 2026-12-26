@@ -11,6 +11,7 @@ Competition project by Team Asal Masuk (Telkom University Purwokerto): a website
 - Search across all categories with a category filter (`/cari`).
 - Map of Banyumas on `/wisata`: tapping a point changes the places shown next to it (points are in `src/lib/peta.js`).
 - Google Maps links for places.
+- Search engine basics: a title, description, canonical address and preview image per page, structured data, `/sitemap.xml` and `/robots.txt` (`src/lib/seo.js`).
 - Every entry lists its sources, and photos from Wikimedia Commons show their author and licence.
 - Admin panel (needs a Supabase project, and does not change the public pages at the moment): add, edit and delete content, with up to 5 images per item.
 - Admin sign-in through Supabase Auth. Only users with the `admin` role can change data.

@@ -34,7 +34,7 @@ export default function Footer() {
           </address>
         </div>
       </div>
-      <p className="wadah border-t border-white/15 py-5 text-sm">© 2025 SIDimas</p>
+      <p className="wadah border-t border-white/15 py-5 text-sm">© 2025 SIDimas. Kredit foto tercantum di halaman tiap tempat.</p>
     </footer>
   )
 }

@@ -30,7 +30,7 @@ export default function DetailKonten({ item }) {
 
         <div className="px-5 pb-12 pt-4 md:p-0">
           <h1 className="text-4xl md:text-5xl">{item.title}</h1>
-          <p className="mt-2 text-lg font-semibold text-sogan">{item.subtitle}</p>
+          <p className="mt-2 text-lg font-semibold leading-snug text-sogan">{item.subtitle}</p>
           {type === 'wisata' && (
             <div className="mt-5">
               <a
@@ -45,14 +45,16 @@ export default function DetailKonten({ item }) {
               <p className="mt-2 text-sm text-neutral-700">Jam buka dan harga tiket belum kami catat. Tanyakan ke pengelola sebelum berangkat.</p>
             </div>
           )}
-          <p className="mt-6 max-w-[70ch] whitespace-pre-line text-lg">{item.description}</p>
+          <div className="mt-6 max-w-[65ch] space-y-5 text-[17px] leading-[1.75] md:text-lg md:leading-[1.75]">
+            {item.description.split('\n\n').map((paragraf) => <p key={paragraf}>{paragraf}</p>)}
+          </div>
           {item.funfact && (
             <div className="mt-7 rounded-2xl bg-kunyit p-6 text-daun-900">
               <h2 className="text-xl">Tahukah kamu?</h2>
               <p className="mt-2">{item.funfact}</p>
             </div>
           )}
-          <h2 className="mt-7 text-base">Sumber</h2>
+          <h2 className="mt-8 text-lg">Sumber</h2>
           <ul className="flex flex-wrap gap-x-6">
             {item.sumber.map(({ nama, url }) => (
               <li key={url}>

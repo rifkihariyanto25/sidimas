@@ -3,10 +3,13 @@ import Link from 'next/link'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import SorotanKategori from './components/SorotanKategori'
+import DataTerstruktur from './components/DataTerstruktur'
+import { SITUS } from '@/lib/seo'
 
 export default function Home() {
   return (
     <>
+      <DataTerstruktur data={[{ '@type': 'WebSite', name: 'SIDimas', alternateName: 'Sistem Informasi Digital Banyumas', url: SITUS, inLanguage: 'id' }]} />
       <Navbar />
       <main id="isi">
         <section className="aurora">

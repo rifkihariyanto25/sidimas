@@ -22,7 +22,8 @@ export default function SorotanKategori({ type }) {
         <h2 className={`text-3xl md:text-5xl ${dark ? 'text-white' : ''}`}>{judul}</h2>
         <p className={`mt-2 max-w-lg md:mt-3 md:text-lg ${dark ? 'text-daun-100' : ''}`}>{ringkas}</p>
         <ul className={`mt-6 md:mt-8 ${list}`}>
-          {KONTEN.filter((item) => item.type === type).slice(0, count).map((item, i) => (
+          {/* Yang sudah punya foto tampil lebih dulu. */}
+          {KONTEN.filter((item) => item.type === type).sort((a, b) => !a.images.length - !b.images.length).slice(0, count).map((item, i) => (
             <li key={item.id} className={itemClass}>
               <KontenCard item={item} dark={dark} large={type === 'wisata' && i === 0} />
             </li>
