@@ -10,7 +10,9 @@ export default function Sidebar({ dashboardCount, items, loadError, adminEmail, 
           color: 'white',
           transition: 'all 0.3s ease',
           position: 'fixed',
-          height: '100vh',
+          height: '100dvh',
+          display: 'flex',
+          flexDirection: 'column',
           overflowY: 'auto',
           boxShadow: '4px 0 20px rgba(0,0,0,0.1)',
           zIndex: 1000
@@ -115,7 +117,7 @@ export default function Sidebar({ dashboardCount, items, loadError, adminEmail, 
               }
             }}
           >
-            {!isSidebarOpen && <span aria-hidden="true">B</span>}
+            {!isSidebarOpen && <span aria-hidden="true">Ber</span>}
             {isSidebarOpen && (
               <>
                 <span style={{ flex: 1 }}>Gambar Beranda</span>
@@ -183,7 +185,7 @@ export default function Sidebar({ dashboardCount, items, loadError, adminEmail, 
                   }
                 }}
               >
-                {!isSidebarOpen && <span aria-hidden="true">{cat.label[0]}</span>}
+                {!isSidebarOpen && <span aria-hidden="true">{cat.label.slice(0, 3)}</span>}
                 {isSidebarOpen && (
                   <>
                     <span style={{ flex: 1 }}>{cat.label}</span>
@@ -205,10 +207,7 @@ export default function Sidebar({ dashboardCount, items, loadError, adminEmail, 
 
         {/* User Info & Keluar */}
         <div style={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          right: 0,
+          marginTop: 'auto',
           padding: '20px',
           borderTop: '1px solid rgba(255,255,255,0.1)',
           background: 'rgba(0,0,0,0.1)'

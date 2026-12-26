@@ -32,7 +32,11 @@ export default function AdminDashboard() {
 
   // On a phone the menu covers the page, so it starts closed.
   useEffect(() => {
-    if (window.innerWidth <= 768) setIsSidebarOpen(false)
+    const closeOnPhone = () => window.innerWidth <= 768 && setIsSidebarOpen(false)
+    const onEscape = (e) => e.key === 'Escape' && closeOnPhone()
+    closeOnPhone()
+    window.addEventListener('keydown', onEscape)
+    return () => window.removeEventListener('keydown', onEscape)
   }, [])
 
   useEffect(() => {
@@ -327,6 +331,7 @@ export default function AdminDashboard() {
           .admin-sidebar {
             width: ${isSidebarOpen ? '280px' : '0'} !important;
             transform: translateX(${isSidebarOpen ? '0' : '-100%'});
+            visibility: ${isSidebarOpen ? 'visible' : 'hidden'};
             padding-top: 72px;
           }
           .admin-main-content {
@@ -436,7 +441,7 @@ export default function AdminDashboard() {
       <button 
         className="mobile-menu-toggle"
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-        aria-label="Toggle Menu"
+        aria-expanded={isSidebarOpen}
       >
         {isSidebarOpen ? 'Tutup' : 'Menu'}
       </button>
