@@ -1,4 +1,5 @@
 import KategoriPage from '../components/KategoriPage'
+import PetaTitik from '../components/PetaTitik'
 import Rekomendasi from '../components/Rekomendasi'
 import { KATEGORI } from '@/lib/kategori'
 
@@ -17,6 +18,7 @@ const PLACES = [
 export default function WisataPage() {
   return (
     <KategoriPage type="wisata">
+      <PetaTitik />
       <Rekomendasi
         title="Mulai dari lima tempat ini"
         intro="Banyumas punya air terjun, perbukitan hijau, wisata keluarga, dan kawasan bersejarah. Lima tempat ini memberi gambaran ragamnya."

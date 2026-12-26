@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { toImages, searchItems, searchNear } from '../src/lib/konten.js'
 import { KONTEN } from '../src/lib/data-konten.js'
+import { TITIK } from '../src/lib/peta.js'
 import { TYPES } from '../src/lib/kategori.js'
 
 test('toImages reads every stored format', () => {
@@ -30,4 +31,11 @@ test('every entry has a unique address, a source, and photos that exist with alt
     assert.ok(TYPES.includes(type) && title && subtitle && description && sumber.length, id)
     for (const { src, alt } of images) assert.ok(alt && existsSync(`public${src}`), `${id}: ${src}`)
   }
+})
+
+test('setiap tempat wisata ada di tepat satu titik peta, dan semua isi titik dikenal', () => {
+  const isi = TITIK.flatMap((titik) => titik.isi)
+  assert.equal(new Set(isi).size, isi.length)
+  assert.deepEqual(isi.filter((id) => !KONTEN.some((item) => item.id === id)), [])
+  assert.deepEqual(KONTEN.filter((item) => item.type === 'wisata' && !isi.includes(item.id)).map((item) => item.id), [])
 })

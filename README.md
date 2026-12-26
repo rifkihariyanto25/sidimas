@@ -9,6 +9,7 @@ Competition project by Team Asal Masuk (Telkom University Purwokerto): a website
 - Home page with a search box and the first entries of each category.
 - One page per category (`/wisata`, `/kuliner`, `/budaya`) with its own search, and a detail page per entry (`/wisata/{id}`).
 - Search across all categories with a category filter (`/cari`).
+- Map of Banyumas on `/wisata`: tapping a point changes the places shown next to it (points are in `src/lib/peta.js`).
 - Google Maps links for places.
 - Every entry lists its sources, and photos from Wikimedia Commons show their author and licence.
 - Admin panel (needs a Supabase project, and does not change the public pages at the moment): add, edit and delete content, with up to 5 images per item.
