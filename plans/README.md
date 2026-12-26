@@ -1,6 +1,6 @@
 # Rencana perbaikan SIDIMAS
 
-Hasil audit commit `18d7ddf`. Kode belum diubah. Urutan di bawah adalah urutan pengerjaan.
+Hasil audit commit `18d7ddf`. Perbaikannya ada di cabang `perbaikan-audit`.
 
 | Urutan | Rencana | Keparahan | Blokir | Status |
 | --- | --- | --- | --- | --- |
@@ -14,4 +14,4 @@ Hasil audit commit `18d7ddf`. Kode belum diubah. Urutan di bawah adalah urutan p
 | 8 | [007 Alur beranda](007-alur-beranda-dan-kategori.md) | Sedang | **REQUIRES-APPROVAL** | selesai |
 | 9 | [011 Isi lima tempat](011-isi-lima-tempat.md) | Sedang | **REQUIRES-APPROVAL** | menunggu data pemilik |
 | 10 | [008 Gaya dan bahasa admin](008-gaya-dan-bahasa-admin.md) | Sedang | tidak (TOUCHES-DS) | selesai |
-| 11 | [010 Judul dan sentuhan](010-judul-dan-sentuhan.md) | Rendah | tidak (TOUCHES-DS) | belum |
+| 11 | [010 Judul dan sentuhan](010-judul-dan-sentuhan.md) | Rendah | tidak (TOUCHES-DS) | selesai |

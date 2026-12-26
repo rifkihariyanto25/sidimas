@@ -17,7 +17,7 @@ export default function Footer() {
           <ul className="mt-2">
             {[['/wisata', 'Wisata'], ['/kuliner', 'Kuliner'], ['/budaya', 'Budaya'], ['/cari', 'Cari']].map(([href, label]) => (
               <li key={href}>
-                <Link href={href} className="inline-flex min-h-[40px] items-center hover:text-kunyit hover:underline">
+                <Link href={href} className="inline-flex min-h-[44px] min-w-[44px] items-center hover:text-kunyit hover:underline">
                   {label}
                 </Link>
               </li>
@@ -28,7 +28,7 @@ export default function Footer() {
           <h2 className="text-base text-white">Hubungi kami</h2>
           <address className="mt-2 not-italic">
             <p className="py-2">Jl. DI Panjaitan No. 128</p>
-            <a href="tel:+6285155112781" className="inline-flex min-h-[40px] items-center hover:text-kunyit hover:underline">
+            <a href="tel:+6285155112781" className="inline-flex min-h-[44px] min-w-[44px] items-center hover:text-kunyit hover:underline">
               +62 851-5511-2781
             </a>
           </address>

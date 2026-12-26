@@ -9,6 +9,8 @@ module.exports = {
         kunyit: { DEFAULT: '#f0c235', dark: '#dcae1f' },
         sogan: { DEFAULT: '#5b3717', 50: '#f8f1e7', 300: '#cfae86' },
       },
+      // Line heights for large headings that wrap to two lines.
+      fontSize: { '5xl': ['3rem', '1.1'], '6xl': ['3.75rem', '1.05'] },
       fontFamily: { sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'] },
     },
   },

@@ -17,7 +17,8 @@ export default function DaftarKonten({ types, initialQuery = '' }) {
   const shown = searchItems(KONTEN.filter((item) => (type ? item.type === type : options.includes(item.type))), query)
 
   return (
-    <section className="wadah py-8 md:py-14" aria-label={`Daftar ${name}`}>
+    <section className="wadah py-8 md:py-14" aria-labelledby="judul-daftar">
+      <h2 id="judul-daftar" className="sr-only">Daftar {name}</h2>
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="w-full max-w-lg">
           <label htmlFor="cari" className="block font-bold text-daun-900">

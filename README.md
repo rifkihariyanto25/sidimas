@@ -6,11 +6,12 @@ Competition project by Team Asal Masuk (Telkom University Purwokerto): a website
 
 ## Features
 
-- Home page with a search box and the newest entries and photos of each category.
+- Home page with a search box and the first entries of each category.
 - One page per category (`/wisata`, `/kuliner`, `/budaya`) with its own search, and a detail page per entry (`/wisata/{id}`).
 - Search across all categories with a category filter (`/cari`).
 - Google Maps links for places.
-- Admin panel: add, edit and delete content, with up to 5 images per item.
+- Every entry lists its sources, and photos from Wikimedia Commons show their author and licence.
+- Admin panel (needs a Supabase project, and does not change the public pages at the moment): add, edit and delete content, with up to 5 images per item.
 - Admin sign-in through Supabase Auth. Only users with the `admin` role can change data.
 
 ## Tech stack
@@ -27,16 +28,17 @@ cd sidimas
 npm install
 ```
 
-Create `.env.local`:
+Then `npm run dev` and open http://localhost:3000. The public pages need no database.
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-```
+## Edit the content
 
-Then `npm run dev` and open http://localhost:3000.
+Everything on the wisata, kuliner and budaya pages is in [`src/lib/data-konten.js`](src/lib/data-konten.js). Copy an entry, change it, and put the photo in `public/konten/`. `npm test` checks that every entry has a unique address, a source, and existing photos with alt text.
 
-## Supabase setup
+Search for `PERLU DIISI` to find what is still missing. Opening hours and ticket prices are left out on purpose until someone confirms them.
+
+## Supabase setup (admin panel only)
+
+The original Supabase project was deleted, so `/admin` cannot be used until there is a new one. Put its URL and publishable key in `src/lib/supabase.js` and its host name in `next.config.mjs`.
 
 ### 1. Tables (new project only)
 
@@ -96,7 +98,8 @@ Sign in (again) at `/admin/login`.
 ```
 src/app/            pages (home, wisata, kuliner, budaya, cari, detail, admin)
 src/app/components/ shared components; admin/ holds the dashboard parts
-src/lib/            Supabase client and content helpers
+src/lib/            content, content helpers, Supabase client
+public/konten/      photos of the entries
 supabase/           SQL security rules
 tests/              tests
 ```
@@ -106,6 +109,10 @@ tests/              tests
 - Colours: green and yellow from the SIDimas logo, sogan brown from Banyumas batik (`tailwind.config.js`).
 - Pattern: `public/lumbon.svg`, based on the Lumbon (taro leaf) batik motif.
 - Typeface: Plus Jakarta Sans.
+
+## Photo credits
+
+The files in `public/konten/` come from Wikimedia Commons and were cropped and compressed. Author, licence and link are in `src/lib/data-konten.js` and on each entry's page. They keep their own licence (CC BY-SA), so the copyright notice below does not cover them.
 
 ## Team
 
