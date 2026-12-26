@@ -6,14 +6,16 @@ Competition project by Team Asal Masuk (Telkom University Purwokerto): a website
 
 ## Features
 
-- Home page with an image slider for Wisata, Kuliner and Budaya.
-- One page per category (`/wisata`, `/kuliner`, `/budaya`), filled from the database, plus a recommendation map.
+- Home page with a search box and the newest entries and photos of each category.
+- One page per category (`/wisata`, `/kuliner`, `/budaya`) with its own search, and a detail page per entry (`/wisata/{id}`).
+- Search across all categories with a category filter (`/cari`).
+- Google Maps links for places.
 - Admin panel: add, edit and delete content, with up to 5 images per item.
 - Admin sign-in through Supabase Auth. Only users with the `admin` role can change data.
 
 ## Tech stack
 
-Next.js 15 (App Router), React 18, Supabase (database, auth, storage), Tailwind CSS 3, Swiper, Framer Motion.
+Next.js 15 (App Router), React 18, Supabase (database, auth, storage), Tailwind CSS 3, Plus Jakarta Sans.
 
 ## Run it locally
 
@@ -92,12 +94,18 @@ Sign in (again) at `/admin/login`.
 ## Folder structure
 
 ```
-src/app/            pages (home, wisata, kuliner, budaya, admin)
+src/app/            pages (home, wisata, kuliner, budaya, cari, detail, admin)
 src/app/components/ shared components; admin/ holds the dashboard parts
 src/lib/            Supabase client and content helpers
 supabase/           SQL security rules
 tests/              tests
 ```
+
+## Design
+
+- Colours: green and yellow from the SIDimas logo, sogan brown from Banyumas batik (`tailwind.config.js`).
+- Pattern: `public/lumbon.svg`, based on the Lumbon (taro leaf) batik motif.
+- Typeface: Plus Jakarta Sans.
 
 ## Team
 

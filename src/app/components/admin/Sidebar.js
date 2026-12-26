@@ -2,11 +2,11 @@
 
 import { CATEGORIES } from './categories'
 
-export default function Sidebar({ dashboardItems, items, adminEmail, activePage, isSidebarOpen, setIsSidebarOpen, handleLogout, handlePageChange }) {
+export default function Sidebar({ dashboardItems, items, adminEmail, activePage, isSidebarOpen, setIsSidebarOpen, handleKeluar, handlePageChange }) {
   return (
         <div className="admin-sidebar" style={{
           width: isSidebarOpen ? '280px' : '80px',
-          background: 'linear-gradient(180deg, #15803d 0%, #065f46 100%)',
+          background: '#17330b',
           color: 'white',
           transition: 'all 0.3s ease',
           position: 'fixed',
@@ -26,23 +26,26 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
           {isSidebarOpen && (
             <div>
               <h2 style={{
+                color: 'white',
                 margin: 0,
                 fontSize: '22px',
                 fontWeight: '800',
                 letterSpacing: '-0.5px'
               }}>
-                🎯 SIDimas
+                SIDimas
               </h2>
               <p style={{
                 margin: '4px 0 0 0',
                 fontSize: '12px',
                 opacity: 0.8
               }}>
-                Admin Panel
+                Panel admin
               </p>
             </div>
           )}
           <button
+            className="hidden md:block"
+            aria-label={isSidebarOpen ? 'Kecilkan menu' : 'Lebarkan menu'}
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
             style={{
               background: 'rgba(255,255,255,0.1)',
@@ -61,7 +64,7 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
             onMouseEnter={(e) => e.target.style.background = 'rgba(255,255,255,0.2)'}
             onMouseLeave={(e) => e.target.style.background = 'rgba(255,255,255,0.1)'}
           >
-            {isSidebarOpen ? '◀' : '▶'}
+            {isSidebarOpen ? '«' : '»'}
           </button>
         </div>
 
@@ -69,10 +72,8 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
         <div style={{ padding: '20px 12px' }}>
           {isSidebarOpen && (
             <div style={{
-              fontSize: '11px',
+              fontSize: '13px',
               fontWeight: '700',
-              textTransform: 'uppercase',
-              letterSpacing: '1px',
               opacity: 0.6,
               marginBottom: '12px',
               paddingLeft: '12px'
@@ -83,6 +84,7 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
           
           {/* Dashboard Menu */}
           <button
+            aria-label="Gambar Beranda"
             onClick={() => handlePageChange('dashboard')}
             style={{
               width: '100%',
@@ -113,10 +115,10 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
               }
             }}
           >
-            <span style={{ fontSize: '24px' }}>🏠</span>
+            {!isSidebarOpen && <span aria-hidden="true">B</span>}
             {isSidebarOpen && (
               <>
-                <span style={{ flex: 1 }}>Dashboard</span>
+                <span style={{ flex: 1 }}>Gambar Beranda</span>
                 <span style={{
                   background: activePage === 'dashboard' ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.15)',
                   padding: '4px 10px',
@@ -132,10 +134,8 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
 
           {isSidebarOpen && (
             <div style={{
-              fontSize: '11px',
+              fontSize: '13px',
               fontWeight: '700',
-              textTransform: 'uppercase',
-              letterSpacing: '1px',
               opacity: 0.6,
               marginTop: '20px',
               marginBottom: '12px',
@@ -152,6 +152,7 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
             return (
               <button
                 key={cat.value}
+                aria-label={cat.label}
                 onClick={() => handlePageChange(cat.value)}
                 style={{
                   width: '100%',
@@ -182,10 +183,10 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
                   }
                 }}
               >
-                <span style={{ fontSize: '24px' }}>{cat.icon}</span>
+                {!isSidebarOpen && <span aria-hidden="true">{cat.label[0]}</span>}
                 {isSidebarOpen && (
                   <>
-                    <span style={{ flex: 1 }}>{cat.label.split(' ')[1]}</span>
+                    <span style={{ flex: 1 }}>{cat.label}</span>
                     <span style={{
                       background: isActive ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.15)',
                       padding: '4px 10px',
@@ -202,7 +203,7 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
           })}
         </div>
 
-        {/* User Info & Logout */}
+        {/* User Info & Keluar */}
         <div style={{
           position: 'absolute',
           bottom: 0,
@@ -221,15 +222,15 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
                 marginBottom: '12px',
                 fontSize: '13px'
               }}>
-                <div style={{ opacity: 0.7, fontSize: '11px', marginBottom: '4px' }}>
-                  Logged in as
+                <div style={{ opacity: 0.7, fontSize: '13px', marginBottom: '4px' }}>
+                  Masuk sebagai
                 </div>
                 <div style={{ fontWeight: '700', wordBreak: 'break-word' }}>
                   {adminEmail}
                 </div>
               </div>
               <button
-                onClick={handleLogout}
+                onClick={handleKeluar}
                 style={{
                   width: '100%',
                   background: 'rgba(220, 38, 38, 0.2)',
@@ -255,12 +256,12 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
                   e.target.style.borderColor = 'rgba(220, 38, 38, 0.3)'
                 }}
               >
-                🚪 Logout
+                Keluar
               </button>
             </>
           ) : (
             <button
-              onClick={handleLogout}
+              onClick={handleKeluar}
               style={{
                 width: '100%',
                 background: 'rgba(220, 38, 38, 0.2)',
@@ -274,9 +275,9 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
               }}
               onMouseEnter={(e) => e.target.style.background = 'rgba(220, 38, 38, 0.3)'}
               onMouseLeave={(e) => e.target.style.background = 'rgba(220, 38, 38, 0.2)'}
-              title="Logout"
+              title="Keluar"
             >
-              🚪
+              Keluar
             </button>
           )}
         </div>

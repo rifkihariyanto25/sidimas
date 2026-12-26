@@ -38,7 +38,7 @@ export default function useBeranda() {
 
     const maxSize = 5 * 1024 * 1024
     if (file.size > maxSize) {
-      alert('⚠️ File melebihi 5MB. Silakan pilih file yang lebih kecil.')
+      alert('File melebihi 5MB. Silakan pilih file yang lebih kecil.')
       return
     }
 
@@ -55,7 +55,7 @@ export default function useBeranda() {
     e.preventDefault()
     
     if (!dashboardImageFile && !editingDashboardId) {
-      alert('⚠️ Pilih gambar terlebih dahulu!')
+      alert('Pilih gambar terlebih dahulu!')
       return
     }
 
@@ -100,7 +100,7 @@ export default function useBeranda() {
           .eq('id', editingDashboardId)
 
         if (error) throw error
-        alert('✅ Konten beranda berhasil diupdate!')
+        alert('Konten beranda berhasil diupdate!')
       } else {
         const { error } = await supabase
           .from('konten')
@@ -110,7 +110,7 @@ export default function useBeranda() {
           }])
 
         if (error) throw error
-        alert('✅ Konten beranda berhasil ditambahkan!')
+        alert('Konten beranda berhasil ditambahkan!')
       }
 
       setDashboardCategory('wisata')
@@ -123,14 +123,14 @@ export default function useBeranda() {
 
     } catch (error) {
       console.error('Error:', error)
-      alert('❌ Gagal menyimpan konten: ' + error.message)
+      alert('Gagal menyimpan konten: ' + error.message)
     } finally {
       setIsLoading(false)
     }
   }
 
   async function handleDashboardDelete(id) {
-    if (!confirm('⚠️ Yakin ingin menghapus konten ini?')) return
+    if (!confirm('Yakin ingin menghapus konten ini?')) return
 
     try {
       const { error } = await supabase
@@ -140,11 +140,11 @@ export default function useBeranda() {
 
       if (error) throw error
 
-      alert('✅ Konten berhasil dihapus!')
+      alert('Konten berhasil dihapus!')
       await loadDashboardContents()
     } catch (error) {
       console.error('Error:', error)
-      alert('❌ Gagal menghapus konten: ' + error.message)
+      alert('Gagal menghapus konten: ' + error.message)
     }
   }
 

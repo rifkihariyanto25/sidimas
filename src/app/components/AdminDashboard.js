@@ -29,6 +29,11 @@ export default function AdminDashboard() {
   const [isEditMode, setIsEditMode] = useState(false)
   const [activePage, setActivePage] = useState('dashboard')
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+
+  // On a phone the menu covers the page, so it starts closed.
+  useEffect(() => {
+    if (window.innerWidth <= 768) setIsSidebarOpen(false)
+  }, [])
   const prevActivePageRef = useRef('dashboard')
   
   useEffect(() => {
@@ -97,14 +102,14 @@ export default function AdminDashboard() {
     
     
     if (files.length > remainingSlots) {
-      alert(`⚠️ Maksimal ${remainingSlots} gambar lagi (Total maksimal 5 gambar)`)
+      alert(`Maksimal ${remainingSlots} gambar lagi (Total maksimal 5 gambar)`)
       return
     }
     
     const maxSize = 5 * 1024 * 1024 // 5MB
     const oversizedFiles = files.filter(file => file.size > maxSize)
     if (oversizedFiles.length > 0) {
-      alert('⚠️ Beberapa file melebihi 5MB. Silakan pilih file yang lebih kecil.')
+      alert('Beberapa file melebihi 5MB. Silakan pilih file yang lebih kecil.')
       return
     }
     
@@ -241,7 +246,7 @@ export default function AdminDashboard() {
           ))
         }
 
-        alert('✅ Konten berhasil diupdate!')
+        alert('Konten berhasil diupdate!')
         cancelEdit()
       } else {
         const newItem = {
@@ -266,7 +271,7 @@ export default function AdminDashboard() {
           setItems(prev => [insertedItem, ...prev])
         }
 
-        alert('✅ Konten berhasil ditambahkan!')
+        alert('Konten berhasil ditambahkan!')
         
         setTitle('')
         setSubtitle('')
@@ -277,19 +282,19 @@ export default function AdminDashboard() {
       }
     } catch (error) {
       console.error('Error saving content:', error.message)
-      alert('❌ Gagal menyimpan konten: ' + error.message)
+      alert('Gagal menyimpan konten: ' + error.message)
     } finally {
       setIsLoading(false)
     }
   }
 
   async function handleDelete(id) {
-    if (!confirm('⚠️ Yakin ingin menghapus konten ini?')) return
+    if (!confirm('Yakin ingin menghapus konten ini?')) return
 
     try {
       const item = items.find(i => i.id === id)
       if (!item) {
-        alert('❌ Konten tidak ditemukan!')
+        alert('Konten tidak ditemukan!')
         return
       }
       
@@ -303,10 +308,10 @@ export default function AdminDashboard() {
       if (error) throw error
 
       setItems(prev => prev.filter(item => item.id !== id))
-      alert('✅ Konten berhasil dihapus!')
+      alert('Konten berhasil dihapus!')
     } catch (error) {
       console.error('Error deleting content:', error.message)
-      alert('❌ Gagal menghapus konten: ' + error.message)
+      alert('Gagal menghapus konten: ' + error.message)
     }
   }
 
@@ -314,18 +319,17 @@ export default function AdminDashboard() {
     if (cat === 'dashboard') {
       return {
         value: 'dashboard',
-        label: '🏠 Dashboard',
-        icon: '🏠',
-        color: '#3b82f6',
-        gradient: 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)'
+        label: 'Gambar Beranda',
+        color: '#295b12',
+        gradient: '#295b12'
       }
     }
     return CATEGORIES.find(c => c.value === cat) || CATEGORIES[0]
   }
 
-  async function handleLogout() {
+  async function handleKeluar() {
     // onAuthStateChange sends the user to the login page.
-    if (confirm('Yakin ingin logout?')) await supabase.auth.signOut()
+    if (confirm('Yakin ingin keluar?')) await supabase.auth.signOut()
   }
 
   function handlePageChange(page) {
@@ -354,28 +358,17 @@ export default function AdminDashboard() {
           .admin-sidebar {
             width: ${isSidebarOpen ? '280px' : '0'} !important;
             transform: translateX(${isSidebarOpen ? '0' : '-100%'});
+            padding-top: 72px;
           }
           .admin-main-content {
             margin-left: 0 !important;
-            padding: 16px !important;
+            padding: 80px 16px 16px !important;
           }
           .admin-content-grid {
             grid-template-columns: 1fr !important;
           }
           .mobile-menu-toggle {
             display: flex !important;
-          }
-          .admin-stats-card {
-            flex-direction: column !important;
-            text-align: center;
-          }
-          .admin-stats-icon {
-            width: 60px !important;
-            height: 60px !important;
-            font-size: 30px !important;
-          }
-          .admin-stats-text {
-            font-size: 28px !important;
           }
           .admin-form-card, .admin-list-card {
             padding: 20px !important;
@@ -407,12 +400,6 @@ export default function AdminDashboard() {
           .admin-content-grid {
             grid-template-columns: 1fr !important;
           }
-          .admin-stats-card {
-            padding: 20px !important;
-          }
-          .admin-stats-text {
-            font-size: 32px !important;
-          }
           .item-images-grid {
             grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)) !important;
           }
@@ -432,11 +419,8 @@ export default function AdminDashboard() {
           .admin-form-card, .admin-list-card {
             padding: 16px !important;
           }
-          .admin-stats-card {
-            padding: 16px !important;
-          }
           .admin-main-content {
-            padding: 12px !important;
+            padding: 80px 12px 12px !important;
           }
         }
 
@@ -447,17 +431,17 @@ export default function AdminDashboard() {
           top: 16px;
           left: 16px;
           z-index: 1001;
-          background: linear-gradient(135deg, #15803d 0%, #065f46 100%);
+          background: #295b12;
           color: white;
           border: none;
-          width: 48px;
+          padding: 0 14px;
           height: 48px;
           border-radius: 12px;
           cursor: pointer;
           box-shadow: 0 4px 12px rgba(0,0,0,0.2);
           align-items: center;
           justify-content: center;
-          font-size: 24px;
+          font-size: 16px; font-weight: 700;
         }
 
         /* Overlay for mobile sidebar */
@@ -485,7 +469,7 @@ export default function AdminDashboard() {
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
         aria-label="Toggle Menu"
       >
-        {isSidebarOpen ? '✕' : '☰'}
+        {isSidebarOpen ? 'Tutup' : 'Menu'}
       </button>
 
       {/* Sidebar Overlay for Mobile */}
@@ -499,7 +483,7 @@ export default function AdminDashboard() {
         minHeight: '100vh',
         background: '#f3f4f6'
       }}>
-        <Sidebar dashboardItems={dashboardItems} items={items} adminEmail={adminEmail} activePage={activePage} isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} handleLogout={handleLogout} handlePageChange={handlePageChange} />
+        <Sidebar dashboardItems={dashboardItems} items={items} adminEmail={adminEmail} activePage={activePage} isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} handleKeluar={handleKeluar} handlePageChange={handlePageChange} />
 
       {/* Main Content */}
       <div className="admin-main-content" style={{
@@ -523,65 +507,15 @@ export default function AdminDashboard() {
             gap: '12px',
             flexWrap: 'wrap'
           }}>
-            {getCategoryData(activePage).icon}
-            <span>Kelola {getCategoryData(activePage).label.split(' ')[1]}</span>
+            <span>Kelola {getCategoryData(activePage).label}</span>
           </h1>
           <p style={{
             margin: 0,
             fontSize: 'clamp(13px, 2vw, 15px)',
             color: '#6b7280'
           }}>
-            Tambah, edit, dan kelola konten {getCategoryData(activePage).label.split(' ')[1].toLowerCase()} Banyumas
+            {activePage === 'dashboard' ? 'Foto yang tampil di halaman beranda, empat terbaru per kategori.' : `Isi halaman ${getCategoryData(activePage).label.toLowerCase()} di situs.`}
           </p>
-        </div>
-
-        {/* Stats Card */}
-        <div className="admin-stats-card" style={{
-          background: `linear-gradient(135deg, ${getCategoryData(activePage).color}15 0%, ${getCategoryData(activePage).color}08 100%)`,
-          border: `2px solid ${getCategoryData(activePage).color}30`,
-          borderRadius: '16px',
-          padding: '24px',
-          marginBottom: '30px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '20px'
-        }}>
-          <div className="admin-stats-icon" style={{
-            background: getCategoryData(activePage).gradient,
-            width: '80px',
-            height: '80px',
-            borderRadius: '16px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '40px',
-            boxShadow: `0 8px 20px ${getCategoryData(activePage).color}40`,
-            flexShrink: 0
-          }}>
-            {getCategoryData(activePage).icon}
-          </div>
-          <div style={{ flex: 1 }}>
-            <div style={{
-              fontSize: '14px',
-              color: '#6b7280',
-              fontWeight: '600',
-              marginBottom: '4px'
-            }}>
-              Total Konten {getCategoryData(activePage).label.split(' ')[1]}
-            </div>
-            <div style={{
-              fontSize: '36px',
-              fontWeight: '800',
-              color: getCategoryData(activePage).color
-            }}
-            className="admin-stats-text"
-            >
-              {activePage === 'dashboard' 
-                ? dashboardItems.length 
-                : items.filter(item => item.kategori === activePage).length
-              }
-            </div>
-          </div>
         </div>
 
         {/* Conditional Content - Dashboard atau Kategori Konten */}

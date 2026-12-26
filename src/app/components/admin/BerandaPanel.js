@@ -14,9 +14,9 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
             {/* Form Card - Dashboard */}
             <div className="admin-form-card" style={{
               background: 'white',
-              borderRadius: '24px',
+              borderRadius: '10px',
               padding: '32px',
-              boxShadow: '0 20px 50px rgba(0,0,0,0.2)',
+              border: '1px solid #e2edd5',
             }}>
               <div style={{ 
                 display: 'flex',
@@ -34,7 +34,7 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                   gap: '8px',
                   flexWrap: 'wrap'
                 }}>
-                  {editingDashboardId ? '✏️ Edit Gambar Beranda' : '✨ Tambah Gambar Beranda'}
+                  {editingDashboardId ? 'Edit Gambar Beranda' : 'Tambah Gambar Beranda'}
                 </h2>
                 {editingDashboardId && (
                   <button
@@ -54,14 +54,14 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                     onMouseEnter={(e) => e.target.style.background = '#4b5563'}
                     onMouseLeave={(e) => e.target.style.background = '#6b7280'}
                   >
-                    ✕ Batal Edit
+                    Batal Edit
                   </button>
                 )}
               </div>
               
               <form onSubmit={handleDashboardSubmit} style={{ display: 'grid', gap: '20px' }}>
                 <div>
-                  <label style={{ 
+                  <label htmlFor="beranda-1" style={{ 
                     display: 'block', 
                     fontWeight: '600', 
                     marginBottom: '8px',
@@ -70,7 +70,7 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                   }}>
                     Kategori
                   </label>
-                  <select
+                  <select id="beranda-1"
                     value={dashboardCategory}
                     onChange={(e) => setDashboardCategory(e.target.value)}
                     style={{
@@ -92,7 +92,7 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                 </div>
 
                 <div>
-                  <label style={{ 
+                  <label htmlFor="beranda-2" style={{ 
                     display: 'block', 
                     fontWeight: '600', 
                     marginBottom: '8px',
@@ -101,7 +101,7 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                   }}>
                     Upload Gambar
                   </label>
-                  <input
+                  <input id="beranda-2"
                     key={resetKey}
                     type="file"
                     accept="image/*"
@@ -144,7 +144,7 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                   type="submit"
                   disabled={isLoading}
                   style={{
-                    background: 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)',
+                    background: '#295b12',
                     color: 'white',
                     border: 'none',
                     padding: '16px',
@@ -154,26 +154,26 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                     cursor: isLoading ? 'not-allowed' : 'pointer',
                     opacity: isLoading ? 0.7 : 1,
                     transition: 'all 0.2s',
-                    boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
+                    boxShadow: 'none'
                   }}
                   onMouseEnter={(e) => {
-                    if (!isLoading) e.target.style.boxShadow = '0 6px 16px rgba(59, 130, 246, 0.4)'
+                    if (!isLoading) e.target.style.boxShadow = 'none'
                   }}
                   onMouseLeave={(e) => {
-                    if (!isLoading) e.target.style.boxShadow = '0 4px 12px rgba(59, 130, 246, 0.3)'
+                    if (!isLoading) e.target.style.boxShadow = 'none'
                   }}
                 >
-                  {isLoading ? '⏳ Menyimpan...' : editingDashboardId ? '✏️ Update Gambar' : '✨ Tambah Gambar'}
+                  {isLoading ? '⏳ Menyimpan...' : editingDashboardId ? 'Update Gambar' : 'Tambah Gambar'}
                 </button>
               </form>
             </div>
 
             {/* List Card - Dashboard */}
-            <div style={{
+            <div className="admin-list-card" style={{
               background: 'white',
-              borderRadius: '24px',
+              borderRadius: '10px',
               padding: '32px',
-              boxShadow: '0 20px 50px rgba(0,0,0,0.2)',
+              border: '1px solid #e2edd5',
               maxHeight: '700px',
               overflowY: 'auto'
             }}>
@@ -186,12 +186,12 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                 alignItems: 'center',
                 gap: '10px'
               }}>
-                <span>📸 Daftar Gambar Beranda</span>
+                <span>Daftar Gambar Beranda</span>
                 <span style={{
-                  background: 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)',
+                  background: '#295b12',
                   color: 'white',
                   padding: '4px 12px',
-                  borderRadius: '20px',
+                  borderRadius: '10px',
                   fontSize: '14px',
                   fontWeight: '700'
                 }}>
@@ -203,9 +203,8 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                 <div style={{
                   textAlign: 'center',
                   padding: '40px 20px',
-                  color: '#9ca3af'
+                  color: '#6b7280'
                 }}>
-                  <div style={{ fontSize: '48px', marginBottom: '16px' }}>📸</div>
                   <p style={{ margin: 0, fontSize: '15px' }}>
                     Belum ada gambar beranda
                   </p>
@@ -218,9 +217,10 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                       style={{
                         background: '#f9fafb',
                         border: '2px solid #e5e7eb',
-                        borderRadius: '16px',
+                        borderRadius: '10px',
                         padding: '16px',
                         display: 'flex',
+                        flexWrap: 'wrap',
                         gap: '16px',
                         alignItems: 'center'
                       }}
@@ -255,7 +255,7 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                           fontWeight: '600',
                           marginBottom: '4px'
                         }}>
-                          {getCategoryData(item.kategori).icon} {getCategoryData(item.kategori).label.split(' ')[1]}
+                          {getCategoryData(item.kategori).label}
                         </div>
                         <div style={{
                           fontSize: '12px',
@@ -274,7 +274,7 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                         <button
                           onClick={() => handleDashboardEdit(item)}
                           style={{
-                            background: '#3b82f6',
+                            background: '#295b12',
                             color: 'white',
                             border: 'none',
                             padding: '8px 12px',
@@ -284,15 +284,15 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                             cursor: 'pointer',
                             transition: 'all 0.2s'
                           }}
-                          onMouseEnter={(e) => e.target.style.background = '#2563eb'}
-                          onMouseLeave={(e) => e.target.style.background = '#3b82f6'}
+                          onMouseEnter={(e) => e.target.style.background = '#17330b'}
+                          onMouseLeave={(e) => e.target.style.background = '#295b12'}
                         >
-                          ✏️
+                          Edit
                         </button>
                         <button
                           onClick={() => handleDashboardDelete(item.id)}
                           style={{
-                            background: '#ef4444',
+                            background: '#b91c1c',
                             color: 'white',
                             border: 'none',
                             padding: '8px 12px',
@@ -303,9 +303,9 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                             transition: 'all 0.2s'
                           }}
                           onMouseEnter={(e) => e.target.style.background = '#dc2626'}
-                          onMouseLeave={(e) => e.target.style.background = '#ef4444'}
+                          onMouseLeave={(e) => e.target.style.background = '#b91c1c'}
                         >
-                          🗑️
+                          Hapus
                         </button>
                       </div>
                     </div>

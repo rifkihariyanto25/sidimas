@@ -1,13 +1,8 @@
-"use client";
+import KategoriPage from '../components/KategoriPage'
+import { KATEGORI } from '@/lib/kategori'
 
-import KategoriPage from "../components/KategoriPage";
-import "./kuliner.css";
-
-const hero = {
-  image: "/Mendoan.webp",
-  lines: ["Rasakan cita rasa autentik,", "jelajahi kelezatan kuliner khas yang memanjakan lidah"],
-};
+export const metadata = { title: KATEGORI.kuliner.judul, description: KATEGORI.kuliner.ringkas }
 
 export default function KulinerPage() {
-  return <KategoriPage type="kuliner" label="Kuliner" hero={hero} />;
+  return <KategoriPage type="kuliner" />
 }

@@ -1,95 +1,40 @@
-import Image from "next/image";
-import Link from "next/link";
+import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      {/* <div className="footer-top">
-        <div className="footer-container">
-          
-          <div className="footer-hero">
-            <div className="footer-character">
-              <Image 
-                src="/Group-86.webp" 
-                alt="Banyumas Character" 
-                width={300} 
-                height={400}
-                className="character-img"
-              />
-            </div>
-            <div className="footer-hero-text">
-              <h2>
-                <span className="text-lime-400">Ayo Kunjungi</span><br />
-                DAN JELAJAHI BANYUMAS
-              </h2>
-              <p>Be an explorer and experience the beauty of diversity in Banyumas.</p>
-            </div>
-          </div>
+    <footer className="bg-daun-900 text-daun-100">
+      <div className="lumbon h-[90px] opacity-60" aria-hidden="true" />
+      <div className="wadah grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr]">
+        <div>
+          <p className="text-xl font-extrabold text-white">SIDimas</p>
+          <p className="mt-3 max-w-md">
+            Sistem Informasi Digital Banyumas. Informasi wisata, kuliner, dan budaya Banyumas yang praktis dan mudah
+            diakses.
+          </p>
         </div>
-      </div> */}
-
-      {/* Footer Links - Full Width Section */}
-      <div className="footer-links">
-        <div className="footer-links-container">
-          {/* About Sidimas */}
-          <div className="footer-col">
-            <h3>Sidimas</h3>
-            <p>
-              SIDIMAS hadir sebagai solusi inovatif untuk menjawab kebutuhan
-              masyarakat Banyumas akan layanan informasi yang praktis, mudah
-              diakses, dan mendukung terwujudnya informasi berbasis digital.
-            </p>
-            {/* <div className="social-icons">
-              <a href="#" aria-label="Facebook">
-                <i className="fab fa-facebook-f"></i>F
-              </a>
-              <a href="#" aria-label="Instagram">
-                <i className="fab fa-instagram"></i>I
-              </a>
-              <a href="#" aria-label="YouTube">
-                <i className="fab fa-youtube"></i>Y
-              </a>
-            </div> */}
-          </div>
-
-          {/* Navigasi */}
-          <div className="footer-col">
-            <h3>Navigasi</h3>
-            <ul>
-              <li>
-                <Link href="/">Beranda</Link>
+        <nav aria-label="Menu bawah">
+          <h2 className="text-base text-white">Jelajahi</h2>
+          <ul className="mt-2">
+            {[['/wisata', 'Wisata'], ['/kuliner', 'Kuliner'], ['/budaya', 'Budaya'], ['/cari', 'Cari']].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="inline-flex min-h-[40px] items-center hover:text-kunyit hover:underline">
+                  {label}
+                </Link>
               </li>
-              <li>
-                <Link href="/wisata">Wisata</Link>
-              </li>
-              <li>
-                <Link href="/kuliner">Kuliner</Link>
-              </li>
-              <li>
-                <Link href="/budaya">Budaya</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Hubungi Kami */}
-          <div className="footer-col">
-            <h3>Hubungi Kami</h3>
-            <ul>
-              <li>
-                <span>📍</span> Jl. DI Panjaitan No.128
-              </li>
-              <li>
-                <span>📞</span> +62 851-5511-2781
-              </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <h2 className="text-base text-white">Hubungi kami</h2>
+          <address className="mt-2 not-italic">
+            <p className="py-2">Jl. DI Panjaitan No. 128</p>
+            <a href="tel:+6285155112781" className="inline-flex min-h-[40px] items-center hover:text-kunyit hover:underline">
+              +62 851-5511-2781
+            </a>
+          </address>
         </div>
       </div>
-
-      {/* Footer Bottom */}
-      <div className="footer-bottom">
-        <p>© 2025 Sidimas. All Rights Reserved.</p>
-      </div>
+      <p className="wadah border-t border-white/15 py-5 text-sm">© 2025 SIDimas</p>
     </footer>
-  );
+  )
 }

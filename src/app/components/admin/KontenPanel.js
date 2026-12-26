@@ -13,9 +13,9 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
           {/* Form Card */}
           <div className="admin-form-card" style={{
             background: 'white',
-            borderRadius: '24px',
+            borderRadius: '10px',
             padding: '32px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.2)',
+            border: '1px solid #e2edd5',
           }}>
             <div style={{ 
               display: 'flex',
@@ -33,7 +33,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                 gap: '8px',
                 flexWrap: 'wrap'
               }}>
-                {isEditMode ? '✏️ Edit Konten' : '✨ Tambah Konten Baru'}
+                {isEditMode ? 'Edit Konten' : 'Tambah Konten Baru'}
               </h2>
               {isEditMode && (
                 <button
@@ -53,14 +53,14 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                   onMouseEnter={(e) => e.target.style.background = '#4b5563'}
                   onMouseLeave={(e) => e.target.style.background = '#6b7280'}
                 >
-                  ✕ Batal Edit
+                  Batal Edit
                 </button>
               )}
             </div>
             
             <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '20px' }}>
               <div>
-                <label style={{ 
+                <label htmlFor="konten-1" style={{ 
                   display: 'block', 
                   fontWeight: '600', 
                   marginBottom: '8px',
@@ -69,7 +69,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                 }}>
                   Nama Konten
                 </label>
-                <input
+                <input id="konten-1"
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
@@ -84,14 +84,14 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                     transition: 'all 0.2s',
                     outline: 'none'
                   }}
-                  onFocus={(e) => e.target.style.borderColor = '#667eea'}
+                  onFocus={(e) => e.target.style.borderColor = '#295b12'}
                   onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                   required
                 />
               </div>
 
               <div>
-                <label style={{ 
+                <label htmlFor="konten-2" style={{ 
                   display: 'block', 
                   fontWeight: '600', 
                   marginBottom: '8px',
@@ -100,7 +100,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                 }}>
                   Sub Judul
                   <span style={{ 
-                    color: '#9ca3af', 
+                    color: '#6b7280', 
                     fontSize: '12px', 
                     fontWeight: '400',
                     marginLeft: '6px'
@@ -108,7 +108,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                     (opsional)
                   </span>
                 </label>
-                <input
+                <input id="konten-2"
                   type="text"
                   value={subtitle}
                   onChange={(e) => setSubtitle(e.target.value)}
@@ -123,7 +123,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                     transition: 'all 0.2s',
                     outline: 'none'
                   }}
-                  onFocus={(e) => e.target.style.borderColor = '#65a30d'}
+                  onFocus={(e) => e.target.style.borderColor = '#295b12'}
                   onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                 />
               </div>
@@ -148,20 +148,19 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                   background: `${getCategoryData(activePage).color}10`,
                   gap: '12px'
                 }}>
-                  <span style={{ fontSize: '24px' }}>{getCategoryData(activePage).icon}</span>
                   <span style={{ 
                     fontWeight: '700', 
                     color: getCategoryData(activePage).color,
                     fontSize: '16px',
                     flex: 1
                   }}>
-                    {getCategoryData(activePage).label.split(' ')[1]}
+                    {getCategoryData(activePage).label}
                   </span>
                   <span style={{
                     background: getCategoryData(activePage).gradient,
                     color: 'white',
                     padding: '4px 12px',
-                    borderRadius: '20px',
+                    borderRadius: '10px',
                     fontSize: '12px',
                     fontWeight: '700'
                   }}>
@@ -171,7 +170,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
               </div>
 
               <div>
-                <label style={{ 
+                <label htmlFor="konten-3" style={{ 
                   display: 'block', 
                   fontWeight: '600', 
                   marginBottom: '8px',
@@ -180,7 +179,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                 }}>
                   Deskripsi
                 </label>
-                <textarea
+                <textarea id="konten-3"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Ceritakan tentang konten ini..."
@@ -197,23 +196,23 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                     transition: 'all 0.2s',
                     outline: 'none'
                   }}
-                  onFocus={(e) => e.target.style.borderColor = '#65a30d'}
+                  onFocus={(e) => e.target.style.borderColor = '#295b12'}
                   onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                 />
               </div>
 
-              {/* Fun Fact Field */}
+              {/* Fakta menarik Field */}
               <div>
-                <label style={{ 
+                <label htmlFor="konten-4" style={{ 
                   display: 'block', 
                   fontWeight: '600', 
                   marginBottom: '8px',
                   color: '#374151',
                   fontSize: '14px'
                 }}>
-                  💡 Fun Fact
+                  Fakta menarik
                   <span style={{ 
-                    color: '#9ca3af', 
+                    color: '#6b7280', 
                     fontSize: '12px', 
                     fontWeight: '400',
                     marginLeft: '6px'
@@ -221,7 +220,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                     (fakta unik/menarik)
                   </span>
                 </label>
-                <textarea
+                <textarea id="konten-4"
                   value={funfact}
                   onChange={(e) => setFunfact(e.target.value)}
                   placeholder="Tambahkan fakta menarik atau unik tentang konten ini..."
@@ -238,7 +237,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                     transition: 'all 0.2s',
                     outline: 'none'
                   }}
-                  onFocus={(e) => e.target.style.borderColor = '#f59e0b'}
+                  onFocus={(e) => e.target.style.borderColor = '#5b3717'}
                   onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                 />
               </div>
@@ -252,9 +251,9 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                   color: '#374151',
                   fontSize: '14px'
                 }}>
-                  📷 Gambar (Maksimal 5 foto)
+                  Gambar (Maksimal 5 foto)
                   <span style={{ 
-                    color: '#65a30d', 
+                    color: '#295b12', 
                     fontSize: '13px', 
                     fontWeight: '700',
                     marginLeft: '8px',
@@ -320,15 +319,15 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                           }}
                           onMouseEnter={(e) => {
                             e.target.style.background = '#b91c1c'
-                            e.target.style.transform = 'scale(1.1)'
+                            e.target.style.transform = 'none'
                           }}
                           onMouseLeave={(e) => {
                             e.target.style.background = '#dc2626'
-                            e.target.style.transform = 'scale(1)'
+                            e.target.style.transform = 'none'
                           }}
                           title="Hapus gambar"
                         >
-                          ✕
+                          &times;
                         </button>
                         <div style={{
                           position: 'absolute',
@@ -338,7 +337,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                           color: 'white',
                           padding: '3px 8px',
                           borderRadius: '6px',
-                          fontSize: '11px',
+                          fontSize: '13px',
                           fontWeight: '700',
                           backdropFilter: 'blur(4px)'
                         }}>
@@ -367,7 +366,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                       background: '#f9fafb'
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = '#65a30d'
+                      e.currentTarget.style.borderColor = '#295b12'
                       e.currentTarget.style.background = '#f0fdf4'
                     }}
                     onMouseLeave={(e) => {
@@ -382,11 +381,10 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                       onChange={handleMultipleImageChange}
                       style={{ display: 'none' }}
                     />
-                    <div style={{ fontSize: '40px', marginBottom: '8px' }}>📷</div>
                     <div style={{ fontSize: '14px', color: '#6b7280', fontWeight: '600' }}>
                       Klik untuk upload gambar
                     </div>
-                    <div style={{ fontSize: '12px', color: '#9ca3af', marginTop: '4px' }}>
+                    <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>
                       {5 - imagePreviews.length} slot tersisa • PNG, JPG (Max 5MB/file)
                     </div>
                   </label>
@@ -421,7 +419,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                       e.target.style.borderColor = '#e5e7eb'
                     }}
                   >
-                    🗑️ Hapus Semua Gambar
+                    Hapus Semua Gambar
                   </button>
                 )}
               </div>
@@ -430,7 +428,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                 type="submit"
                 disabled={isLoading}
                 style={{
-                  background: 'linear-gradient(135deg, #84cc16 0%, #65a30d 100%)',
+                  background: '#295b12',
                   color: 'white',
                   border: 'none',
                   padding: '16px',
@@ -439,13 +437,13 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                   fontWeight: '700',
                   cursor: isLoading ? 'not-allowed' : 'pointer',
                   transition: 'transform 0.2s, box-shadow 0.2s',
-                  boxShadow: '0 4px 15px rgba(101, 163, 13, 0.4)',
+                  boxShadow: 'none',
                   opacity: isLoading ? 0.7 : 1
                 }}
-                onMouseEnter={(e) => !isLoading && (e.target.style.transform = 'translateY(-2px)', e.target.style.boxShadow = '0 6px 20px rgba(101, 163, 13, 0.5)')}
-                onMouseLeave={(e) => !isLoading && (e.target.style.transform = 'translateY(0)', e.target.style.boxShadow = '0 4px 15px rgba(101, 163, 13, 0.4)')}
+                onMouseEnter={(e) => !isLoading && (e.target.style.transform = 'none', e.target.style.boxShadow = 'none')}
+                onMouseLeave={(e) => !isLoading && (e.target.style.transform = 'none', e.target.style.boxShadow = 'none')}
               >
-                {isLoading ? '⏳ Menyimpan...' : (isEditMode ? '💾 Update Konten' : '✨ Tambah Konten')}
+                {isLoading ? '⏳ Menyimpan...' : (isEditMode ? 'Update Konten' : 'Tambah Konten')}
               </button>
             </form>
           </div>
@@ -453,9 +451,9 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
           {/* List Card */}
           <div className="admin-list-card" style={{
             background: 'white',
-            borderRadius: '24px',
+            borderRadius: '10px',
             padding: '32px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.2)',
+            border: '1px solid #e2edd5',
             minHeight: '600px'
           }}>
             <div style={{ 
@@ -476,13 +474,12 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                 gap: '10px',
                 flexWrap: 'wrap'
               }}>
-                <span>📋</span>
-                <span>Daftar {getCategoryData(activePage).label.split(' ')[1]}</span>
+                <span>Daftar {getCategoryData(activePage).label}</span>
               </h2>
               <div style={{
                 background: `${getCategoryData(activePage).color}15`,
                 padding: '8px 16px',
-                borderRadius: '20px',
+                borderRadius: '10px',
                 fontSize: '14px',
                 fontWeight: '700',
                 color: getCategoryData(activePage).color
@@ -495,11 +492,10 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
               <div style={{
                 textAlign: 'center',
                 padding: '60px 20px',
-                color: '#9ca3af'
+                color: '#6b7280'
               }}>
-                <div style={{ fontSize: '64px', marginBottom: '16px' }}>📭</div>
                 <p style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>
-                  Belum ada konten {getCategoryData(activePage).label.split(' ')[1].toLowerCase()}
+                  Belum ada konten {getCategoryData(activePage).label.toLowerCase()}
                 </p>
                 <p style={{ margin: '8px 0 0 0', fontSize: '14px' }}>
                   Mulai tambahkan konten baru!
@@ -520,7 +516,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                       key={item.id}
                       style={{
                         border: '2px solid #f3f4f6',
-                        borderRadius: '16px',
+                        borderRadius: '10px',
                         padding: '20px',
                         background: 'white',
                         transition: 'all 0.2s',
@@ -587,13 +583,13 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                               alignItems: 'center',
                               gap: '6px',
                               padding: '6px 14px',
-                              borderRadius: '20px',
+                              borderRadius: '10px',
                               fontSize: '13px',
                               fontWeight: '700',
                               color: 'white',
                               background: catData.gradient,
                             }}>
-                              {catData.icon} {catData.label.split(' ')[1].toUpperCase()}
+                              {catData.label}
                             </span>
                           </div>
                           <h3 style={{ 
@@ -608,7 +604,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                           {item.subtittle && (
                             <p style={{ 
                               margin: '0 0 8px 0', 
-                              color: '#16a34a', 
+                              color: '#35701a', 
                               fontSize: 'clamp(13px, 2vw, 14px)', 
                               fontWeight: '600',
                               lineHeight: '1.4',
@@ -633,29 +629,29 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                           <button
                             onClick={() => handleEdit(item)}
                             style={{
-                              background: '#dbeafe',
+                              background: '#e2edd5',
                               border: 'none',
-                              color: '#2563eb',
+                              color: '#17330b',
                               padding: '10px',
                               borderRadius: '10px',
-                              fontSize: '18px',
+                              fontSize: '14px', fontWeight: '700',
                               cursor: 'pointer',
                               transition: 'all 0.2s',
                               lineHeight: 1
                             }}
                             onMouseEnter={(e) => {
-                              e.target.style.background = '#2563eb'
+                              e.target.style.background = '#17330b'
                               e.target.style.color = 'white'
-                              e.target.style.transform = 'scale(1.1)'
+                              e.target.style.transform = 'none'
                             }}
                             onMouseLeave={(e) => {
-                              e.target.style.background = '#dbeafe'
-                              e.target.style.color = '#2563eb'
-                              e.target.style.transform = 'scale(1)'
+                              e.target.style.background = '#e2edd5'
+                              e.target.style.color = '#17330b'
+                              e.target.style.transform = 'none'
                             }}
                             title="Edit konten"
                           >
-                            ✏️
+                            Edit
                           </button>
                           <button
                             onClick={() => handleDelete(item.id)}
@@ -665,7 +661,7 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                               color: '#dc2626',
                               padding: '10px',
                               borderRadius: '10px',
-                              fontSize: '18px',
+                              fontSize: '14px', fontWeight: '700',
                               cursor: 'pointer',
                               transition: 'all 0.2s',
                               lineHeight: 1
@@ -673,16 +669,16 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                             onMouseEnter={(e) => {
                               e.target.style.background = '#dc2626'
                               e.target.style.color = 'white'
-                              e.target.style.transform = 'scale(1.1)'
+                              e.target.style.transform = 'none'
                             }}
                             onMouseLeave={(e) => {
                               e.target.style.background = '#fee2e2'
                               e.target.style.color = '#dc2626'
-                              e.target.style.transform = 'scale(1)'
+                              e.target.style.transform = 'none'
                             }}
                             title="Hapus konten"
                           >
-                            🗑️
+                            Hapus
                           </button>
                         </div>
                       </div>

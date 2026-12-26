@@ -2,10 +2,14 @@
 module.exports = {
   content: ['./src/**/*.{js,jsx}'],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        // Green and yellow come from the logo, sogan brown from Banyumas batik.
+        daun: { 50: '#f3f7ed', 100: '#e2edd5', 300: '#b5d08f', 600: '#35701a', 700: '#295b12', 900: '#17330b' },
+        kunyit: { DEFAULT: '#f0c235', dark: '#dcae1f' },
+        sogan: '#5b3717',
+      },
+      fontFamily: { sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'] },
+    },
   },
-  plugins: [],
-  // The pages rely on browser defaults and their own reset in globals.css.
-  corePlugins: { preflight: false },
 }
-
