@@ -82,11 +82,8 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                     borderRadius: '12px',
                     fontSize: '15px',
                     boxSizing: 'border-box',
-                    transition: 'all 0.2s',
-                    outline: 'none'
+                    transition: 'all 0.2s'
                   }}
-                  onFocus={(e) => e.target.style.borderColor = '#295b12'}
-                  onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                   required
                 />
               </div>
@@ -121,11 +118,8 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                     borderRadius: '12px',
                     fontSize: '15px',
                     boxSizing: 'border-box',
-                    transition: 'all 0.2s',
-                    outline: 'none'
+                    transition: 'all 0.2s'
                   }}
-                  onFocus={(e) => e.target.style.borderColor = '#295b12'}
-                  onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                 />
               </div>
 
@@ -194,11 +188,8 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                     resize: 'vertical',
                     fontFamily: 'inherit',
                     boxSizing: 'border-box',
-                    transition: 'all 0.2s',
-                    outline: 'none'
+                    transition: 'all 0.2s'
                   }}
-                  onFocus={(e) => e.target.style.borderColor = '#295b12'}
-                  onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                 />
               </div>
 
@@ -235,11 +226,8 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                     resize: 'vertical',
                     fontFamily: 'inherit',
                     boxSizing: 'border-box',
-                    transition: 'all 0.2s',
-                    outline: 'none'
+                    transition: 'all 0.2s'
                   }}
-                  onFocus={(e) => e.target.style.borderColor = '#5b3717'}
-                  onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                 />
               </div>
 

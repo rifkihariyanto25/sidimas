@@ -79,8 +79,7 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                       border: '2px solid #e5e7eb',
                       borderRadius: '12px',
                       fontSize: '15px',
-                      boxSizing: 'border-box',
-                      outline: 'none'
+                      boxSizing: 'border-box'
                     }}
                   >
                     {CATEGORIES.map(cat => (

@@ -5,7 +5,7 @@ Hasil audit commit `18d7ddf`. Kode belum diubah. Urutan di bawah adalah urutan p
 | Urutan | Rencana | Keparahan | Blokir | Status |
 | --- | --- | --- | --- | --- |
 | 1 | [001 Simpan admin salah](001-simpan-admin-salah.md) | Kritis | tidak | selesai |
-| 2 | [003 Cincin fokus](003-cincin-fokus-dan-terpilih.md) | Tinggi | tidak (TOUCHES-DS) | belum |
+| 2 | [003 Cincin fokus](003-cincin-fokus-dan-terpilih.md) | Tinggi | tidak (TOUCHES-DS) | selesai |
 | 3 | [002 Identitas sogan dan lumbon](002-identitas-sogan-lumbon.md) | Tinggi | tidak (TOUCHES-DS) | belum |
 | 4 | [005 State loading, kosong, gagal](005-state-loading-kosong-gagal.md) | Tinggi | tidak | belum |
 | 5 | [006 Menu admin di HP](006-menu-admin-di-hp.md) | Tinggi | tidak | belum |

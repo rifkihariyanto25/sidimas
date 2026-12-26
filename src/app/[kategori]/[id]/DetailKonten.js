@@ -49,7 +49,7 @@ export default function DetailKonten({ type, id }) {
                 aria-label={`Tampilkan foto ${i + 1}`}
                 aria-pressed={active === i}
                 onClick={() => setActive(i)}
-                className={`h-16 w-20 overflow-hidden rounded-lg border-4 md:h-20 md:w-28 ${active === i ? 'border-kunyit' : 'border-transparent hover:border-daun-300'}`}
+                className={`h-16 w-20 overflow-hidden rounded-lg border-4 md:h-20 md:w-28 ${active === i ? 'border-daun-700' : 'border-transparent hover:border-daun-300'}`}
               >
                 <Foto src={src} alt="" className="h-full w-full" />
               </button>

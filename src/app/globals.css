@@ -7,7 +7,8 @@
   html { scroll-behavior: smooth; }
   body { @apply bg-white font-sans text-base leading-relaxed text-neutral-800 antialiased; }
   h1, h2, h3 { @apply font-extrabold leading-tight tracking-tight text-daun-900; text-wrap: balance; }
-  :focus-visible { outline: 3px solid theme('colors.kunyit.dark'); outline-offset: 3px; }
+  /* Two rings, so focus shows on white, green and yellow alike. */
+  :focus-visible { outline: 3px solid theme('colors.kunyit.DEFAULT'); outline-offset: 0; box-shadow: 0 0 0 6px theme('colors.daun.900'); }
   button:disabled { cursor: not-allowed; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

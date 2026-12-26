@@ -53,7 +53,7 @@ export default function SorotanKategori({ type }) {
                   aria-label={`Tampilkan foto ${i + 1}`}
                   aria-pressed={active === i}
                   onClick={() => setActive(i)}
-                  className={`h-14 min-w-0 max-w-20 flex-1 overflow-hidden rounded-lg border-4 ${active === i ? 'border-kunyit' : 'border-transparent hover:border-daun-300'}`}
+                  className={`h-14 min-w-0 max-w-20 flex-1 overflow-hidden rounded-lg border-4 ${active === i ? (dark ? 'border-kunyit' : 'border-daun-700') : 'border-transparent hover:border-daun-300'}`}
                 >
                   <Foto src={src} alt="" className="h-full w-full" />
                 </button>
