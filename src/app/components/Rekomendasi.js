@@ -14,7 +14,7 @@ export default function Rekomendasi({ title, intro, places, map }) {
           {places.map((place) => (
             <li key={place.name} className="border-t-2 border-sogan-300 py-5">
               <h3 className="text-xl">{place.name}</h3>
-              <p className="mt-1">{place.text}</p>
+              {place.text && <p className="mt-1">{place.text}</p>}
               {map && (
                 <a
                   className="tautan mt-1 inline-flex min-h-[44px] items-center"
