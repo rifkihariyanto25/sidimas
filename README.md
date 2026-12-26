@@ -6,7 +6,7 @@ Competition project by Team Asal Masuk (Telkom University Purwokerto): a website
 
 ## Features
 
-- Home page with a search box and the first entries of each category.
+- Home page drawn as a trip from Mount Slamet down the Serayu river, with a search box and the first entries of each category.
 - One page per category (`/wisata`, `/kuliner`, `/budaya`) with its own search, and a detail page per entry (`/wisata/{id}`).
 - Search across all categories with a category filter (`/cari`).
 - Google Maps links for places.
@@ -16,7 +16,9 @@ Competition project by Team Asal Masuk (Telkom University Purwokerto): a website
 
 ## Tech stack
 
-Next.js 15 (App Router), React 18, Supabase (database, auth, storage), Tailwind CSS 3, Plus Jakarta Sans.
+Next.js 15 (App Router), React 18, Supabase (database, auth, storage), Tailwind CSS 3, Plus Jakarta Sans, Bricolage Grotesque (SIL OFL, `src/app/fonts/`).
+
+Colours, photo shape and batik motif of each category are set in `src/lib/kategori.js`.
 
 ## Run it locally
 

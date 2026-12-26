@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Logo from '../../components/Logo'
 import Link from 'next/link'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -38,7 +38,7 @@ export default function LoginPage() {
   return (
     <main className="lumbon flex min-h-screen items-center justify-center bg-daun-900 p-5">
       <div className="w-full max-w-md rounded-lg bg-white p-6 md:p-10">
-        <Image src="/logo.png" alt="SIDimas" width={256} height={229} className="h-20 w-auto" priority />
+        <Logo className="text-5xl text-daun-900" />
         <h1 className="mt-6 text-3xl">Masuk admin</h1>
         <form onSubmit={handleSubmit} className="mt-6 grid gap-5">
           <div>

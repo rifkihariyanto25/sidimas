@@ -10,7 +10,7 @@ export default function Foto({ src, alt, className = '', position = '', zoom, si
 
   if (!src || failed[src] >= 2) {
     return (
-      <div role="img" aria-label={`${alt} (foto belum tersedia)`} className={`lumbon flex items-end overflow-hidden bg-daun-700 p-3 ${className}`}>
+      <div role="img" aria-label={`${alt} (foto belum tersedia)`} className={`lumbon flex items-center justify-center overflow-hidden text-center bg-daun-700 p-3 ${className}`}>
         <span className="rounded-lg bg-daun-900 px-2.5 py-1 text-sm font-semibold text-white" aria-hidden="true">Foto belum tersedia</span>
       </div>
     )

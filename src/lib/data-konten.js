@@ -316,8 +316,9 @@ Tokohnya yang paling dikenal adalah Bawor, punakawan yang di daerah lain bernama
 
 Lumbon menggambarkan daun talas, Pring Sedapur menggambarkan serumpun bambu, dan Jahe Srimpang menggambarkan rimpang jahe.`,
     funfact: 'Pola daun yang kamu lihat di berbagai halaman situs ini diambil dari motif Lumbon.',
-    // PERLU DIISI: foto kain batik Banyumasan. Sementara ini tampil motif Lumbon.
-    images: [],
+    images: [
+      commons('pembatik', 'Perempuan membatik kain biru di sebuah ruang kerja batik di Banyumas', 'Diyah Restiyati', 'CC BY-SA 4.0', 'Pembatik di Banyumas.jpg'),
+    ],
     sumber: [
       { nama: 'Jurnal Imajinasi Unnes', url: 'https://journal.unnes.ac.id/nju/imajinasi/article/download/8851/5800' },
       { nama: 'Good News From Indonesia', url: 'https://www.goodnewsfromindonesia.id/2026/07/29/mengenal-motif-batik-banyumas-menelusuri-asal-usul-dan-menggali-makna-filosofinya' },

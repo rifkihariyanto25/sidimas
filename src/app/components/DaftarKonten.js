@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Ikon from './Ikon'
+import Gelombang from './Gelombang'
 import KontenCard from './KontenCard'
 import { KONTEN } from '@/lib/data-konten'
 import { searchItems, searchNear } from '@/lib/konten'
@@ -43,6 +44,7 @@ function DaftarDariAlamat(props) {
 }
 
 function Daftar({ type, title, intro, query = '', filter = '', change = () => {} }) {
+  const { pita, motif, warnaJudul } = KATEGORI[type] || { pita: 'bg-kunyit text-daun-900', motif: 'motif-kuliner', warnaJudul: '' }
   const name = type ? KATEGORI[type].label.toLowerCase() : 'konten'
   const pool = KONTEN.filter((item) => !(type || filter) || item.type === (type || filter))
   const exact = searchItems(pool, query)
@@ -50,14 +52,15 @@ function Daftar({ type, title, intro, query = '', filter = '', change = () => {}
 
   return (
     <>
-      <div className="aurora">
-        <div className="wadah grid gap-5 py-7 md:grid-cols-2 md:items-end md:gap-12 md:py-14">
+      <div className={`relative ${pita}`}>
+        <div className={`${motif} absolute inset-0`} aria-hidden="true" />
+        <div className="wadah relative grid gap-5 pb-10 pt-4 md:grid-cols-2 md:items-end md:gap-12 md:pb-20 md:pt-10">
           <div>
-            <h1 className="text-4xl md:text-6xl">{title}</h1>
-            <p className="mt-2 max-w-md md:mt-4 md:text-lg">{intro}</p>
+            <h1 className={`text-[14vw] leading-[0.9] md:text-[min(10vw,150px)] ${warnaJudul}`}>{title}</h1>
+            <p className="mt-2 max-w-md md:mt-5 md:text-xl">{intro}</p>
           </div>
           <div>
-            <label htmlFor="cari" className="block font-bold text-daun-900">Cari {type ? name : 'di semua kategori'}</label>
+            <label htmlFor="cari" className="block font-bold">Cari {type ? name : 'di semua kategori'}</label>
             <div className="relative mt-2">
               <Ikon nama="cari" className="pointer-events-none absolute left-4 top-3.5 h-6 w-6 text-daun-700" />
               <input
@@ -67,7 +70,7 @@ function Daftar({ type, title, intro, query = '', filter = '', change = () => {}
                 value={query}
                 onChange={(e) => change(e.target.value, filter)}
                 placeholder={`Contoh: ${{ kuliner: 'mendoan', budaya: 'lengger' }[type] || 'curug'}`}
-                className="min-h-[52px] w-full rounded-xl border-2 border-daun-700 bg-white pl-12 pr-4 placeholder:text-neutral-600"
+                className="min-h-[52px] w-full rounded-xl border-2 border-daun-700 bg-white pl-12 pr-4 text-neutral-900 placeholder:text-neutral-600"
               />
             </div>
             {!type && (
@@ -89,6 +92,7 @@ function Daftar({ type, title, intro, query = '', filter = '', change = () => {}
             )}
           </div>
         </div>
+        <Gelombang />
       </div>
 
       <section className="wadah py-6 md:py-10" aria-labelledby="judul-daftar">
@@ -106,7 +110,7 @@ function Daftar({ type, title, intro, query = '', filter = '', change = () => {}
             <button type="button" className="tombol" onClick={() => change('', '')}>Hapus pencarian</button>
           </div>
         )}
-        <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-7 md:gap-x-6 md:gap-y-10 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-9 md:gap-x-8 md:gap-y-14 lg:grid-cols-4">
           {shown.map((item) => <KontenCard key={item.id} item={item} showType={!type} />)}
         </div>
       </section>
