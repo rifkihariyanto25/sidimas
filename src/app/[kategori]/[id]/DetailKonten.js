@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Foto from '../../components/Foto'
 import KontenCard from '../../components/KontenCard'
 import useKonten from '@/lib/useKonten'
@@ -13,10 +13,6 @@ export default function DetailKonten({ type, id }) {
   const { label, judul } = KATEGORI[type]
   const item = items.find((candidate) => String(candidate.id) === id)
   const others = items.filter((candidate) => candidate !== item).slice(0, 3)
-
-  useEffect(() => {
-    if (item) document.title = `${item.title} | SIDimas`
-  }, [item])
 
   if (status === 'loading') {
     return (
