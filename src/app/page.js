@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
 import { motion } from "framer-motion";
@@ -102,7 +103,7 @@ export default function Home() {
         <SwiperSlide>
           <section
             className="hero-slide h-screen flex items-center relative text-white bg-cover bg-center"
-            style={{ backgroundImage: "url('/pemandangan.png')" }}
+            style={{ backgroundImage: "url('/pemandangan.webp')" }}
           >
             <div className="absolute inset-0 bg-black/25"></div>
             <div className="hero-content relative z-10 px-6 md:px-16">
@@ -149,7 +150,7 @@ export default function Home() {
         <SwiperSlide>
           <section
             className="hero-slide h-screen flex items-center relative text-white bg-cover bg-center"
-            style={{ backgroundImage: "url('/Mendoan.png')" }}
+            style={{ backgroundImage: "url('/Mendoan.webp')" }}
           >
             <div className="absolute inset-0 bg-black/25"></div>
             <div className="hero-content relative z-10 px-6 md:px-16">
@@ -197,7 +198,7 @@ export default function Home() {
         <SwiperSlide>
           <section
             className="hero-slide h-screen flex items-center relative text-white bg-cover bg-center"
-            style={{ backgroundImage: "url('/jaranan.jpeg')" }}
+            style={{ backgroundImage: "url('/jaranan.webp')" }}
           >
             <div className="absolute inset-0 bg-black/25"></div>
             <div className="hero-content relative z-10 px-6 md:px-16">
@@ -258,7 +259,7 @@ export default function Home() {
           transition={{ duration: 1, delay: 0.3 }}
           viewport={{ once: false }}
         >
-          <img src="/ayang.png" alt="Gamelan Kiri" />
+          <img src="/ayang.webp" alt="Gamelan Kiri" />
         </motion.div>
 
         <motion.div
@@ -268,7 +269,7 @@ export default function Home() {
           transition={{ duration: 1, delay: 0.3 }}
           viewport={{ once: false }}
         >
-          <img src="/ayang.png" alt="Gamelan Kanan" />
+          <img src="/ayang.webp" alt="Gamelan Kanan" />
         </motion.div>
 
         <motion.h2
@@ -304,7 +305,7 @@ export default function Home() {
               </p>
             </div>
             <div className="timeline-img-side">
-              <img src="/IMG3.png" alt="Pemandangan Pegunungan" />
+              <img src="/IMG3.webp" alt="Pemandangan Pegunungan" />
             </div>
           </motion.div>
 
@@ -318,7 +319,7 @@ export default function Home() {
           >
             <span className="timeline-dot"></span>
             <div className="timeline-img-side">
-              <img src="/tariannnnn.jpg" alt="Budaya dan Tradisi" />
+              <img src="/tariannnnn.webp" alt="Budaya dan Tradisi" />
             </div>
             <div className="timeline-content">
               <h3>Budaya & Tradisi</h3>
@@ -347,7 +348,7 @@ export default function Home() {
               </p>
             </div>
             <div className="timeline-img-side">
-              <img src="/getuk.png" alt="Makanan Khas" />
+              <img src="/getuk.webp" alt="Makanan Khas" />
             </div>
           </motion.div>
         </div>
@@ -466,19 +467,19 @@ export default function Home() {
       </motion.section>
 
       {/* ✅ CTA SECTION */}
-      <section className="cta py-20 bg-[url('/Group 3.png')] bg-cover bg-center text-center text-white relative">
+      <section className="cta py-20 bg-[url('/Group-3.webp')] bg-cover bg-center text-center text-white relative">
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="relative z-10 max-w-4xl mx-auto">
           <h2 className="text-3xl font-bold mb-6">
             Cari tahu kuliner, wisata, dan budaya menarik yang wajib kamu
             tahu...
           </h2>
-          <a
-            href="#"
+          <Link
+            href="/wisata"
             className="px-6 py-3 bg-lime-500 rounded-lg font-semibold hover:bg-lime-600 transition"
           >
             Mulai Jelajahi
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -489,7 +490,7 @@ export default function Home() {
           <div className="footer-hero">
             <div className="footer-character">
               <Image 
-                src="/Group 86.png" 
+                src="/Group-86.webp" 
                 alt="Banyumas Character" 
                 width={300} 
                 height={400}

@@ -291,23 +291,23 @@
 
 /* Background images per nomor card - GANTI DENGAN GAMBAR KULINER */
 .card-1 .info-card-number {
-  background-image: url('/Mendoan.png');
+  background-image: url('/Mendoan.webp');
 }
 
 .card-2 .info-card-number {
-  background-image: url('/pemandangan.png');
+  background-image: url('/pemandangan.webp');
 }
 
 .card-3 .info-card-number {
-  background-image: url('/pemandangan.png');
+  background-image: url('/pemandangan.webp');
 }
 
 .card-4 .info-card-number {
-  background-image: url('/pemandangan.png');
+  background-image: url('/pemandangan.webp');
 }
 
 .card-5 .info-card-number {
-  background-image: url('/pemandangan.png');
+  background-image: url('/pemandangan.webp');
 }
 
 .info-card-number::before {

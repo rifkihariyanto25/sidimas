@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="footer-hero">
             <div className="footer-character">
               <Image 
-                src="/Group 86.png" 
+                src="/Group-86.webp" 
                 alt="Banyumas Character" 
                 width={300} 
                 height={400}

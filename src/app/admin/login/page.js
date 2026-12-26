@@ -2,10 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-
-// Hardcoded credentials
-const ADMIN_EMAIL = 'admin@gmail.com'
-const ADMIN_PASSWORD = 'admin123'
+import { supabase, isAdmin } from '@/lib/supabase'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -20,20 +17,18 @@ export default function LoginPage() {
     setError('')
     setIsLoading(true)
 
-    // Simulasi loading untuk efek modern
-    await new Promise(resolve => setTimeout(resolve, 800))
+    const { data, error: loginError } = await supabase.auth.signInWithPassword({ email, password })
 
-    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-      // Simpan status login ke localStorage
-      localStorage.setItem('sidimas_admin_logged_in', 'true')
-      localStorage.setItem('sidimas_admin_email', email)
-      
-      // Redirect ke dashboard
+    if (!loginError && isAdmin(data.user)) {
       router.push('/admin')
-    } else {
-      setError('Email atau password salah!')
-      setIsLoading(false)
+      return
     }
+
+    if (!loginError) await supabase.auth.signOut()
+    setError(loginError && loginError.status !== 400
+      ? 'Tidak dapat menghubungi server. Coba lagi.'
+      : 'Email atau password salah, atau akun ini bukan admin.')
+    setIsLoading(false)
   }
 
   return (
@@ -86,7 +81,7 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '20px' }}>
           {/* Email Input */}
           <div>
-            <label style={{
+            <label htmlFor="email" style={{
               display: 'block',
               fontWeight: '600',
               marginBottom: '8px',
@@ -106,10 +101,12 @@ export default function LoginPage() {
                 📧
               </span>
               <input
+                id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@gmail.com"
+                placeholder="Email admin"
+                autoComplete="username"
                 style={{
                   width: '100%',
                   padding: '14px 16px 14px 48px',
@@ -129,7 +126,7 @@ export default function LoginPage() {
 
           {/* Password Input */}
           <div>
-            <label style={{
+            <label htmlFor="password" style={{
               display: 'block',
               fontWeight: '600',
               marginBottom: '8px',
@@ -149,10 +146,12 @@ export default function LoginPage() {
                 🔒
               </span>
               <input
+                id="password"
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
+                autoComplete="current-password"
                 style={{
                   width: '100%',
                   padding: '14px 48px 14px 48px',
@@ -169,6 +168,7 @@ export default function LoginPage() {
               />
               <button
                 type="button"
+                aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                 onClick={() => setShowPassword(!showPassword)}
                 style={{
                   position: 'absolute',
@@ -236,23 +236,6 @@ export default function LoginPage() {
             {isLoading ? '🔄 Memproses...' : '🚀 Login'}
           </button>
         </form>
-
-        {/* Info Credentials */}
-        <div style={{
-          marginTop: '32px',
-          padding: '16px',
-          background: '#f3f4f6',
-          borderRadius: '12px',
-          fontSize: '13px'
-        }}>
-          <div style={{ fontWeight: '600', color: '#374151', marginBottom: '8px' }}>
-            ℹ️ Demo Credentials:
-          </div>
-          <div style={{ color: '#6b7280', lineHeight: '1.6' }}>
-            <div><strong>Email:</strong> admin@gmail.com</div>
-            <div><strong>Password:</strong> admin123</div>
-          </div>
-        </div>
       </div>
     </div>
   )

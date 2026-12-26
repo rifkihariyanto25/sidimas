@@ -295,23 +295,23 @@
 
 /* Background images per nomor card */
 .card-1 .info-card-number {
-  background-image: url("/pemandangan.png");
+  background-image: url("/pemandangan.webp");
 }
 
 .card-2 .info-card-number {
-  background-image: url("/manggala_ranch.jpg");
+  background-image: url("/manggala_ranch.webp");
 }
 
 .card-3 .info-card-number {
-  background-image: url("/IMG3.png");
+  background-image: url("/IMG3.webp");
 }
 
 .card-4 .info-card-number {
-  background-image: url("/IMG_5702 2.png");
+  background-image: url("/IMG_5702-2.webp");
 }
 
 .card-5 .info-card-number {
-  background-image: url("/IMG_6806 1.png");
+  background-image: url("/IMG_6806-1.webp");
 }
 
 /* Overlay untuk tetap keliatan nomor */
@@ -611,27 +611,27 @@
   /* Ensure background images work on mobile */
   .card-1 .info-card-number,
   .info-card:nth-child(1) .info-card-number {
-    background-image: url("/pemandangan.png") !important;
+    background-image: url("/pemandangan.webp") !important;
   }
 
   .card-2 .info-card-number,
   .info-card:nth-child(2) .info-card-number {
-    background-image: url("/manggala_ranch.jpg") !important;
+    background-image: url("/manggala_ranch.webp") !important;
   }
 
   .card-3 .info-card-number,
   .info-card:nth-child(3) .info-card-number {
-    background-image: url("/IMG3.png") !important;
+    background-image: url("/IMG3.webp") !important;
   }
 
   .card-4 .info-card-number,
   .info-card:nth-child(4) .info-card-number {
-    background-image: url("/IMG_5702 2.png") !important;
+    background-image: url("/IMG_5702-2.webp") !important;
   }
 
   .card-5 .info-card-number,
   .info-card:nth-child(5) .info-card-number {
-    background-image: url("/IMG_6806 1.png") !important;
+    background-image: url("/IMG_6806-1.webp") !important;
   }
 
   .info-card h3 {
