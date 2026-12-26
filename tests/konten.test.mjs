@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { toImages, searchItems } from '../src/lib/konten.js'
+import { toImages, searchItems, searchNear } from '../src/lib/konten.js'
 import { KONTEN } from '../src/lib/data-konten.js'
 import { TYPES } from '../src/lib/kategori.js'
 
@@ -19,6 +19,9 @@ test('searchItems needs every word, in any field and any case', () => {
   assert.deepEqual(ids('CILONGOK curug'), ['curug-cipendok'])
   assert.deepEqual(ids('kuliner mendo'), ['mendoan'])
   assert.deepEqual(ids('curug tempe'), [])
+  assert.deepEqual(ids('getuk'), ['gethuk-goreng'])
+  assert.deepEqual(searchNear(KONTEN, 'mendoan enak di').map((item) => item.id), ['mendoan'])
+  assert.deepEqual(searchNear(KONTEN, 'xyz'), [])
 })
 
 test('every entry has a unique address, a source, and photos that exist with alt text', () => {

@@ -12,11 +12,14 @@ export function toImages(value) {
   return value.split(separator).map((url) => url.trim()).filter(Boolean)
 }
 
+// `kataLain` holds other spellings people type, such as "getuk" for gethuk.
+const textOf = (item) => `${item.title} ${item.subtitle} ${item.description} ${item.type} ${item.kataLain || ''}`.toLowerCase()
+const wordsOf = (query) => query.toLowerCase().split(/\s+/).filter(Boolean)
+
 // Every word of the query must appear somewhere in the item.
-export function searchItems(items, query) {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  return items.filter((item) => {
-    const text = `${item.title} ${item.subtitle} ${item.description} ${item.type}`.toLowerCase()
-    return words.every((word) => text.includes(word))
-  })
-}
+export const searchItems = (items, query) =>
+  items.filter((item) => wordsOf(query).every((word) => textOf(item).includes(word)))
+
+// For when nothing matches: items whose name has at least one of the words. Short words like "di" match too much.
+export const searchNear = (items, query) =>
+  items.filter((item) => wordsOf(query).some((word) => word.length > 2 && `${item.title} ${item.kataLain || ''}`.toLowerCase().includes(word)))

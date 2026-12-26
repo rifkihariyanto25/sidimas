@@ -9,34 +9,37 @@ export default function Home() {
     <>
       <Navbar />
       <main id="isi">
-        <section className="relative isolate overflow-hidden bg-daun-900">
-          <Image
-            src="/tarilengger23.webp"
-            alt="Penari lengger berselendang merah menari bersama penari lain"
-            fill
-            priority
-            sizes="100vw"
-            className="-z-10 object-cover object-[60%_30%]"
-          />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-daun-900 via-daun-900/80 to-daun-900/10 md:bg-gradient-to-r md:via-daun-900/75" />
-          <div className="wadah flex min-h-[600px] flex-col justify-end py-12 md:min-h-[640px] md:justify-center">
-            <h1 className="max-w-2xl text-4xl text-white md:text-6xl">
-              Banyumas, dari lereng Slamet sampai tepian Serayu
-            </h1>
-            <p className="mt-5 max-w-lg text-lg text-white">
-              Cari tempat wisata, kuliner khas, dan seni tradisi Banyumas di satu tempat.
-            </p>
-            <form action="/cari" role="search" className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
-              <label htmlFor="q" className="sr-only">Cari wisata, kuliner, atau budaya</label>
-              <input
-                id="q"
-                name="q"
-                type="search"
-                placeholder="Contoh: curug, mendoan, lengger"
-                className="min-h-[52px] w-full rounded-lg bg-white px-4 text-neutral-900 placeholder:text-neutral-600"
-              />
-              <button type="submit" className="tombol-kuning min-h-[52px] shrink-0">Cari</button>
-            </form>
+        <section className="aurora">
+          <div className="wadah grid gap-7 py-8 md:grid-cols-2 md:items-center md:gap-12 md:py-16">
+            <div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl">Banyumas, dari lereng Slamet sampai tepian Serayu</h1>
+              <p className="mt-4 max-w-lg md:text-lg">
+                Cari tempat wisata, kuliner khas, dan seni tradisi Banyumas di satu tempat.
+              </p>
+              <form action="/cari" role="search" className="mt-6 flex max-w-xl gap-1.5 rounded-2xl border-2 border-daun-700 bg-white p-1.5">
+                <label htmlFor="q" className="sr-only">Cari wisata, kuliner, atau budaya</label>
+                <input
+                  id="q"
+                  name="q"
+                  type="search"
+                  enterKeyHint="search"
+                  placeholder="curug, mendoan, lengger"
+                  className="min-h-[48px] w-full min-w-0 rounded-xl px-3 text-neutral-900 placeholder:text-neutral-600"
+                />
+                <button type="submit" className="tombol-kuning shrink-0">Cari</button>
+              </form>
+            </div>
+            <div className="grid h-60 grid-cols-3 grid-rows-2 gap-2 md:h-[460px] md:gap-3">
+              <div className="relative col-span-2 row-span-2 overflow-hidden rounded-2xl">
+                <Image src="/tarilengger23.webp" alt="Penari lengger berselendang merah menari bersama penari lain" fill priority sizes="(min-width: 768px) 33vw, 66vw" className="object-cover object-[52%_30%]" />
+              </div>
+              <div className="relative overflow-hidden rounded-2xl">
+                <Image src="/konten/baturraden.webp" alt="Air terjun di Lokawisata Baturraden" fill sizes="(min-width: 768px) 17vw, 33vw" className="object-cover object-right" />
+              </div>
+              <div className="relative overflow-hidden rounded-2xl">
+                <Image src="/konten/mendoan.webp" alt="Mendoan dengan cabai rawit" fill sizes="(min-width: 768px) 17vw, 33vw" className="object-cover" />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -50,7 +53,7 @@ export default function Home() {
             <div className="self-center pb-2 md:pb-10">
               <h2 className="text-3xl md:text-5xl">Ayo kunjungi dan jelajahi Banyumas</h2>
               <p className="mt-4 max-w-lg text-lg text-daun-900">
-                Belum tahu mau mulai dari mana? Baca lima tempat pilihan kami, lengkap dengan tautan petanya.
+                Belum tahu mau mulai dari mana? Baca lima tempat pilihan kami.
               </p>
               <Link href="/wisata#rekomendasi" className="tombol mt-6">Lihat lima tempat</Link>
             </div>

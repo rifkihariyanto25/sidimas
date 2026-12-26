@@ -9,14 +9,14 @@ export default function GaleriKonten({ title, images }) {
 
   return (
     <>
-      <Foto src={photo?.src} position={photo?.position} alt={photo?.alt || title} className="mt-8 aspect-[4/3] w-full rounded-lg md:aspect-[16/8]" sizes="(min-width: 1152px) 1088px, 100vw" />
+      <Foto src={photo?.src} position={photo?.position} alt={photo?.alt || title} className="aspect-[3/2] w-full md:aspect-[4/5] md:max-h-[640px] md:rounded-2xl" sizes="(min-width: 768px) 55vw, 100vw" />
       {photo?.kredit && (
-        <a href={photo.tautan} target="_blank" rel="noreferrer" className="tautan inline-flex min-h-[44px] items-center text-sm">
+        <a href={photo.tautan} target="_blank" rel="noreferrer" className="tautan ml-5 inline-flex min-h-[44px] items-center text-sm md:ml-0">
           Foto: {photo.kredit} (dipotong)
         </a>
       )}
       {images.length > 1 && (
-        <div className="mt-3 flex flex-wrap gap-3" role="group" aria-label="Pilih foto">
+        <div className="mt-1 flex flex-wrap gap-3 px-5 md:px-0" role="group" aria-label="Pilih foto">
           {images.map(({ src }, i) => (
             <button
               key={src}
@@ -24,7 +24,7 @@ export default function GaleriKonten({ title, images }) {
               aria-label={`Tampilkan foto ${i + 1}`}
               aria-pressed={active === i}
               onClick={() => setActive(i)}
-              className={`h-16 w-20 overflow-hidden rounded-lg border-4 md:h-20 md:w-28 ${active === i ? 'border-daun-700' : 'border-transparent hover:border-daun-300'}`}
+              className={`h-14 w-[72px] overflow-hidden rounded-xl border-4 md:h-20 md:w-28 ${active === i ? 'border-daun-700' : 'border-transparent hover:border-daun-300'}`}
             >
               <Foto src={src} alt="" className="h-full w-full" sizes="112px" />
             </button>

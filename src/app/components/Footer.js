@@ -2,9 +2,9 @@ import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="bg-daun-900 text-daun-100">
+    <footer className="bg-daun-900 pb-20 text-daun-100 md:pb-0">
       <div className="lumbon h-[90px] opacity-60" aria-hidden="true" />
-      <div className="wadah grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr]">
+      <div className="wadah grid gap-8 py-10 md:py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <p className="text-xl font-extrabold text-white">SIDimas</p>
           <p className="mt-3 max-w-md">
@@ -12,7 +12,7 @@ export default function Footer() {
             diakses.
           </p>
         </div>
-        <nav aria-label="Menu bawah">
+        <nav aria-label="Menu bawah" className="hidden md:block">
           <h2 className="text-base text-white">Jelajahi</h2>
           <ul className="mt-2">
             {[['/wisata', 'Wisata'], ['/kuliner', 'Kuliner'], ['/budaya', 'Budaya'], ['/cari', 'Cari']].map(([href, label]) => (

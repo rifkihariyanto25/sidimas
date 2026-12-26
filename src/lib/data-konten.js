@@ -1,4 +1,5 @@
 // Isi halaman wisata, kuliner, dan budaya. Tambah atau ubah konten di sini, urutannya sama dengan di halaman.
+// `kataLain` berisi ejaan lain yang mungkin diketik di pencarian. Tidak tampil di halaman.
 // `id` menjadi alamat halaman, misalnya /wisata/baturraden. Fotonya ada di public/konten.
 // Foto dari Wikimedia Commons wajib mencantumkan pembuat dan lisensinya.
 const commons = (src, alt, pembuat, lisensi, berkas) => ({
@@ -11,6 +12,7 @@ const commons = (src, alt, pembuat, lisensi, berkas) => ({
 export const KONTEN = [
   {
     id: 'baturraden',
+    kataLain: 'baturaden batu raden',
     type: 'wisata',
     title: 'Lokawisata Baturraden',
     subtitle: 'Kecamatan Baturraden, sekitar 15 km di utara Purwokerto',
@@ -25,6 +27,7 @@ Dari Jembatan Merah kamu bisa melihat air terjun jatuh di antara tebing batu. Pa
   },
   {
     id: 'curug-cipendok',
+    kataLain: 'air terjun',
     type: 'wisata',
     title: 'Curug Cipendok',
     subtitle: 'Desa Karangtengah, Kecamatan Cilongok, sekitar 25 km di barat Purwokerto',
@@ -40,6 +43,7 @@ Kamu perlu berjalan kaki lewat jalur batu untuk sampai ke sana. Ada juga menara 
   },
   {
     id: 'pancuran-pitu',
+    kataLain: 'pancuran tujuh air panas',
     type: 'wisata',
     title: 'Pancuran Pitu',
     subtitle: 'Tujuh mata air panas belerang di Baturraden',
@@ -58,6 +62,7 @@ Warna itu berasal dari endapan mineral yang dibawa air panas. Catatan suhunya be
   },
   {
     id: 'telaga-sunyi',
+    kataLain: 'danau',
     type: 'wisata',
     title: 'Telaga Sunyi',
     subtitle: 'Desa Limpakuwus, Kecamatan Sumbang, sekitar 3 km dari Lokawisata Baturraden',
@@ -93,6 +98,7 @@ Letaknya di lereng selatan Gunung Slamet, berbatasan dengan Kecamatan Baturraden
   },
   {
     id: 'menara-teratai',
+    kataLain: 'menara teratai',
     type: 'wisata',
     title: 'Menara Pandang Teratai',
     subtitle: 'Jalan Bung Karno, Purwokerto',
@@ -164,6 +170,7 @@ Hasilnya lentur, bukan renyah. Makan selagi hangat dengan cabai rawit atau samba
   },
   {
     id: 'sroto-sokaraja',
+    kataLain: 'soto',
     type: 'kuliner',
     title: 'Sroto Sokaraja',
     subtitle: 'Soto dengan ketupat dan sambal kacang',
@@ -181,6 +188,7 @@ Pembeda utamanya sambal kacang. Setelah diaduk, kuahnya menjadi lebih kental dan
   },
   {
     id: 'gethuk-goreng',
+    kataLain: 'getuk',
     type: 'kuliner',
     title: 'Gethuk goreng Sokaraja',
     subtitle: 'Olahan singkong dan gula jawa, digoreng sampai kulitnya cokelat',
@@ -232,6 +240,7 @@ Pada awalnya semua penari lengger adalah laki-laki yang berdandan sebagai peremp
   },
   {
     id: 'ebeg',
+    kataLain: 'jaran kepang jathilan kuda lumping',
     type: 'budaya',
     title: 'Ebeg',
     subtitle: 'Kuda kepang khas Banyumas',
