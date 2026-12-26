@@ -1,9 +1,10 @@
 'use client'
 
 import Image from 'next/image'
+import GagalMuat from './GagalMuat'
 import { toImages } from '@/lib/konten'
 
-export default function KontenPanel({ items, title, setTitle, subtitle, setSubtitle, description, setDescription, funfact, setFunfact, isLoading, imagePreviews, isEditMode, activePage, handleMultipleImageChange, removeImage, clearAllImages, handleEdit, cancelEdit, handleSubmit, handleDelete, getCategoryData }) {
+export default function KontenPanel({ loadError, loadContents, items, title, setTitle, subtitle, setSubtitle, description, setDescription, funfact, setFunfact, isLoading, imagePreviews, isEditMode, activePage, handleMultipleImageChange, removeImage, clearAllImages, handleEdit, cancelEdit, handleSubmit, handleDelete, getCategoryData }) {
   return (
         <div className="admin-content-grid" style={{
           display: 'grid',
@@ -473,11 +474,11 @@ export default function KontenPanel({ items, title, setTitle, subtitle, setSubti
                 fontWeight: '700',
                 color: getCategoryData(activePage).color
               }}>
-                {items.filter(item => item.kategori === activePage).length} Konten
+                {loadError ? '-' : items.filter(item => item.kategori === activePage).length} Konten
               </div>
             </div>
 
-            {items.filter(item => item.kategori === activePage).length === 0 ? (
+            {loadError ? <GagalMuat onRetry={loadContents} /> : items.filter(item => item.kategori === activePage).length === 0 ? (
               <div style={{
                 textAlign: 'center',
                 padding: '60px 20px',

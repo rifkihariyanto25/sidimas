@@ -16,6 +16,7 @@ export default function AdminDashboard() {
   const beranda = useBeranda()
   const { dashboardItems } = beranda
   const [items, setItems] = useState([])
+  const [loadError, setLoadError] = useState(false)
   const [title, setTitle] = useState('')
   const [subtitle, setSubtitle] = useState('')
   const [category, setCategory] = useState('wisata')
@@ -52,6 +53,7 @@ export default function AdminDashboard() {
   }, [])
 
   async function loadContents() {
+    setLoadError(false)
     try {
       const [wisataResult, kulinerResult, budayaResult] = await Promise.all([
         supabase.from('konten_wisata').select('*').order('created_at', { ascending: false }),
@@ -74,6 +76,7 @@ export default function AdminDashboard() {
       setItems(allItems)
     } catch (error) {
       console.error('Error loading contents:', error.message)
+      setLoadError(true)
     }
   }
 
@@ -449,7 +452,7 @@ export default function AdminDashboard() {
         minHeight: '100vh',
         background: '#f3f4f6'
       }}>
-        <Sidebar dashboardItems={dashboardItems} items={items} adminEmail={adminEmail} activePage={activePage} isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} handleKeluar={handleKeluar} handlePageChange={handlePageChange} />
+        <Sidebar dashboardCount={beranda.loadError ? '-' : dashboardItems.length} items={items} loadError={loadError} adminEmail={adminEmail} activePage={activePage} isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} handleKeluar={handleKeluar} handlePageChange={handlePageChange} />
 
       {/* Main Content */}
       <div className="admin-main-content" style={{
@@ -488,7 +491,7 @@ export default function AdminDashboard() {
         {activePage === 'dashboard' ? (
           <BerandaPanel {...beranda} getCategoryData={getCategoryData} />
         ) : (
-          <KontenPanel items={items} title={title} setTitle={setTitle} subtitle={subtitle} setSubtitle={setSubtitle} description={description} setDescription={setDescription} funfact={funfact} setFunfact={setFunfact} isLoading={isLoading} imagePreviews={imagePreviews} isEditMode={isEditMode} activePage={activePage} handleMultipleImageChange={handleMultipleImageChange} removeImage={removeImage} clearAllImages={clearAllImages} handleEdit={handleEdit} cancelEdit={cancelEdit} handleSubmit={handleSubmit} handleDelete={handleDelete} getCategoryData={getCategoryData} />
+          <KontenPanel loadError={loadError} loadContents={loadContents} items={items} title={title} setTitle={setTitle} subtitle={subtitle} setSubtitle={setSubtitle} description={description} setDescription={setDescription} funfact={funfact} setFunfact={setFunfact} isLoading={isLoading} imagePreviews={imagePreviews} isEditMode={isEditMode} activePage={activePage} handleMultipleImageChange={handleMultipleImageChange} removeImage={removeImage} clearAllImages={clearAllImages} handleEdit={handleEdit} cancelEdit={cancelEdit} handleSubmit={handleSubmit} handleDelete={handleDelete} getCategoryData={getCategoryData} />
         )}
         {/* End of Conditional Content */}
       </div>

@@ -18,16 +18,31 @@ export default function DetailKonten({ type, id }) {
     if (item) document.title = `${item.title} | SIDimas`
   }, [item])
 
-  if (!item) {
+  if (status === 'loading') {
     return (
-      <div className="wadah py-20">
-        <p role="status" className="text-lg">
-          {status === 'loading' && 'Memuat...'}
-          {status === 'error' && 'Halaman ini gagal dimuat. Periksa koneksi internet, lalu coba lagi.'}
-          {status === 'ready' && 'Konten ini tidak ditemukan. Mungkin sudah dihapus.'}
+      <div className="wadah py-8 md:py-12">
+        <p role="status" className="sr-only">Memuat {label.toLowerCase()}...</p>
+        <div aria-hidden="true">
+          <div className="mt-[60px] h-10 w-3/4 max-w-3xl rounded-lg bg-daun-100 md:h-12" />
+          <div className="mt-3 h-7 w-1/2 max-w-2xl rounded-lg bg-daun-100" />
+          <div className="mt-8 aspect-[4/3] w-full rounded-lg bg-daun-100 md:aspect-[16/8]" />
+          <div className="mt-10 h-48 max-w-[70ch] rounded-lg bg-daun-100" />
+        </div>
+      </div>
+    )
+  }
+
+  if (!item) {
+    const failed = status === 'error'
+    return (
+      <div className="wadah py-20" role="status">
+        <h1 className="text-3xl">{failed ? 'Halaman ini belum bisa ditampilkan' : 'Konten ini tidak ditemukan'}</h1>
+        <p className="mt-3 text-lg">
+          {failed ? 'Server atau koneksi internet sedang bermasalah. Coba muat ulang beberapa saat lagi.' : 'Mungkin sudah dihapus, atau alamatnya salah ketik.'}
         </p>
-        {status === 'error' && <button type="button" className="tombol mt-6" onClick={reload}>Muat ulang halaman</button>}
-        {status === 'ready' && <Link href={`/${type}`} className="tombol mt-6">Lihat semua {label.toLowerCase()}</Link>}
+        {failed
+          ? <button type="button" className="tombol mt-6" onClick={reload}>Muat ulang halaman</button>
+          : <Link href={`/${type}`} className="tombol mt-6">Lihat semua {label.toLowerCase()}</Link>}
       </div>
     )
   }

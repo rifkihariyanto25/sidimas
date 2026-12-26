@@ -16,7 +16,7 @@ const LAYOUT = {
 // One category on the home page: photos chosen in the admin dashboard and the newest entries.
 export default function SorotanKategori({ type }) {
   const { judul, label, ringkas, foto, alt } = KATEGORI[type]
-  const { items } = useKonten(type)
+  const { items, status } = useKonten(type)
   const [photos, setPhotos] = useState([])
   const [active, setActive] = useState(0)
   const layout = LAYOUT[type]
@@ -78,6 +78,11 @@ export default function SorotanKategori({ type }) {
                 </li>
               ))}
             </ul>
+          )}
+          {status === 'loading' && (
+            <div className="mt-6" aria-hidden="true">
+              {[1, 2, 3, 4].map((n) => <div key={n} className={`h-[53px] border-t ${dark ? 'border-white/20' : 'border-sogan-300'}`} />)}
+            </div>
           )}
           <Link href={`/${type}`} className={`${dark ? 'tombol-kuning' : 'tombol'} mt-6`}>
             Lihat semua {label.toLowerCase()}

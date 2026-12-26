@@ -1,10 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import KontenCard from './KontenCard'
 import useKonten from '@/lib/useKonten'
 import { searchItems } from '@/lib/konten'
-import { KATEGORI } from '@/lib/kategori'
+import { KATEGORI, TYPES } from '@/lib/kategori'
 
 // Search box, optional category filter and the results. `types` is a comma separated string.
 export default function DaftarKonten({ types, initialQuery = '' }) {
@@ -14,11 +15,12 @@ export default function DaftarKonten({ types, initialQuery = '' }) {
   const options = types.split(',')
   const many = options.length > 1
   const name = many ? 'konten' : KATEGORI[types].label.toLowerCase()
+  const empty = status === 'ready' && items.length === 0
   const shown = searchItems(type ? items.filter((item) => item.type === type) : items, query)
 
   return (
     <section className="wadah py-10 md:py-14" aria-label={`Daftar ${name}`}>
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      {!empty && <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="w-full max-w-lg">
           <label htmlFor="cari" className="block font-bold text-daun-900">
             Cari {many ? 'di semua kategori' : name}
@@ -49,26 +51,35 @@ export default function DaftarKonten({ types, initialQuery = '' }) {
             ))}
           </div>
         )}
-      </div>
+      </div>}
 
       <p role="status" className="mt-6 text-neutral-700">
         {status === 'loading' && `Memuat daftar ${name}...`}
-        {status === 'error' && `Daftar ${name} gagal dimuat. Periksa koneksi internet, lalu coba lagi.`}
+        {status === 'error' && `Daftar ${name} belum bisa ditampilkan. Server atau koneksi internet sedang bermasalah. Coba muat ulang beberapa saat lagi.`}
         {status === 'ready' && shown.length > 0 && `${shown.length} ${name} ditemukan`}
-        {status === 'ready' && shown.length === 0 &&
-          (items.length === 0
-            ? `Belum ada ${name} yang ditambahkan.`
-            : 'Tidak ada yang cocok. Coba kata yang lebih singkat atau hapus pencarian.')}
+        {empty && `Belum ada ${name} yang ditambahkan.`}
+        {status === 'ready' && !empty && shown.length === 0 &&
+          'Tidak ada yang cocok. Coba kata yang lebih singkat atau hapus pencarian.'}
       </p>
       {status === 'error' && (
         <button type="button" className="tombol mt-4" onClick={reload}>
           Muat ulang daftar
         </button>
       )}
-      {status === 'ready' && items.length > 0 && shown.length === 0 && (
+      {status === 'ready' && !empty && shown.length === 0 && (
         <button type="button" className="tombol mt-4" onClick={() => { setQuery(''); setType('') }}>
           Hapus pencarian
         </button>
+      )}
+
+      {empty && !many && (
+        <p className="mt-2 flex flex-wrap gap-x-6">
+          {TYPES.filter((other) => other !== types).map((other) => (
+            <Link key={other} href={`/${other}`} className="tautan inline-flex min-h-[44px] items-center">
+              Lihat {KATEGORI[other].label.toLowerCase()}
+            </Link>
+          ))}
+        </p>
       )}
 
       <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

@@ -8,6 +8,7 @@ export default function useBeranda() {
   const [isLoading, setIsLoading] = useState(false)
   const [resetKey, setResetKey] = useState(0)
   const [dashboardItems, setDashboardItems] = useState([])
+  const [loadError, setLoadError] = useState(false)
   const [dashboardCategory, setDashboardCategory] = useState('wisata')
   const [dashboardImageFile, setDashboardImageFile] = useState(null)
   const [dashboardImagePreview, setDashboardImagePreview] = useState('')
@@ -18,6 +19,7 @@ export default function useBeranda() {
   }, [])
 
   async function loadDashboardContents() {
+    setLoadError(false)
     try {
       const { data, error } = await supabase
         .from('konten')
@@ -29,6 +31,7 @@ export default function useBeranda() {
       setDashboardItems(data || [])
     } catch (error) {
       console.error('Error loading dashboard contents:', error.message)
+      setLoadError(true)
     }
   }
 
@@ -168,6 +171,7 @@ export default function useBeranda() {
   }
 
   return {
+    loadError,
     dashboardItems,
     setDashboardItems,
     dashboardCategory,

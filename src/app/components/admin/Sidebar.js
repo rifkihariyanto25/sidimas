@@ -2,7 +2,7 @@
 
 import { CATEGORIES } from './categories'
 
-export default function Sidebar({ dashboardItems, items, adminEmail, activePage, isSidebarOpen, setIsSidebarOpen, handleKeluar, handlePageChange }) {
+export default function Sidebar({ dashboardCount, items, loadError, adminEmail, activePage, isSidebarOpen, setIsSidebarOpen, handleKeluar, handlePageChange }) {
   return (
         <div className="admin-sidebar" style={{
           width: isSidebarOpen ? '280px' : '80px',
@@ -126,7 +126,7 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
                   fontSize: '13px',
                   fontWeight: '700'
                 }}>
-                  {dashboardItems.length}
+                  {dashboardCount}
                 </span>
               </>
             )}
@@ -147,7 +147,7 @@ export default function Sidebar({ dashboardItems, items, adminEmail, activePage,
           
           {CATEGORIES.map(cat => {
             const isActive = activePage === cat.value
-            const itemCount = items.filter(item => item.kategori === cat.value).length
+            const itemCount = loadError ? '-' : items.filter(item => item.kategori === cat.value).length
             
             return (
               <button

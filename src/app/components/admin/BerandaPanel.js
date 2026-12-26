@@ -1,9 +1,10 @@
 'use client'
 
 import Image from 'next/image'
+import GagalMuat from './GagalMuat'
 import { CATEGORIES } from './categories'
 
-export default function BerandaPanel({ dashboardItems, dashboardCategory, setDashboardCategory, dashboardImagePreview, editingDashboardId, handleDashboardImageChange, handleDashboardSubmit, handleDashboardDelete, handleDashboardEdit, cancelDashboardEdit, isLoading, resetKey, getCategoryData }) {
+export default function BerandaPanel({ loadError, loadDashboardContents, dashboardItems, dashboardCategory, setDashboardCategory, dashboardImagePreview, editingDashboardId, handleDashboardImageChange, handleDashboardSubmit, handleDashboardDelete, handleDashboardEdit, cancelDashboardEdit, isLoading, resetKey, getCategoryData }) {
   return (
           <div className="admin-content-grid" style={{
             display: 'grid',
@@ -194,11 +195,11 @@ export default function BerandaPanel({ dashboardItems, dashboardCategory, setDas
                   fontSize: '14px',
                   fontWeight: '700'
                 }}>
-                  {dashboardItems.length}
+                  {loadError ? '-' : dashboardItems.length}
                 </span>
               </h2>
 
-              {dashboardItems.length === 0 ? (
+              {loadError ? <GagalMuat onRetry={loadDashboardContents} /> : dashboardItems.length === 0 ? (
                 <div style={{
                   textAlign: 'center',
                   padding: '40px 20px',
