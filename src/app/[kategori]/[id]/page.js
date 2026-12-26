@@ -1,42 +1,31 @@
-import { notFound } from 'next/navigation'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import DetailKonten from './DetailKonten'
-import { KATEGORI, TYPES } from '@/lib/kategori'
-import { toItem } from '@/lib/konten'
-import { supabase } from '@/lib/supabase'
+import { KATEGORI } from '@/lib/kategori'
+import { KONTEN } from '@/lib/data-konten'
 
-// Title, text and photo for link previews (WhatsApp, search engines). Falls back to the category.
+// Every page is built ahead of time. Any other address is a 404.
+export const dynamicParams = false
+export const generateStaticParams = () => KONTEN.map(({ type, id }) => ({ kategori: type, id }))
+
+const find = ({ kategori, id }) => KONTEN.find((item) => item.type === kategori && item.id === id)
+
+// Title, text and photo for link previews (WhatsApp, search engines).
 export async function generateMetadata({ params }) {
-  const { kategori, id } = await params
-  if (!TYPES.includes(kategori)) return {}
-
-  const { data, error } = await supabase
-    .from(`konten_${kategori}`)
-    .select('*')
-    .eq('id', id)
-    .abortSignal(AbortSignal.timeout(3000))
-    .maybeSingle()
-  if (error) console.error(`konten_${kategori}:`, error.message)
-  if (!data) return { title: KATEGORI[kategori].judul }
-
-  const { title, subtitle, description, images } = toItem(data, kategori)
-  const summary = (subtitle || description).slice(0, 155) || KATEGORI[kategori].ringkas
+  const { type, title, subtitle, images } = find(await params)
   return {
     title,
-    description: summary,
-    openGraph: { title, description: summary, images: [images[0] || KATEGORI[kategori].foto] },
+    description: subtitle,
+    openGraph: { title, description: subtitle, images: [images[0]?.src || KATEGORI[type].foto] },
   }
 }
 
 export default async function DetailPage({ params }) {
-  const { kategori, id } = await params
-  if (!TYPES.includes(kategori)) notFound()
   return (
     <>
       <Navbar />
-      <main id="isi" className="min-h-[60vh]">
-        <DetailKonten type={kategori} id={id} />
+      <main id="isi">
+        <DetailKonten item={find(await params)} />
       </main>
       <Footer />
     </>

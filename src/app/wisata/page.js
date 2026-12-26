@@ -18,7 +18,6 @@ export default function WisataPage() {
   return (
     <KategoriPage type="wisata">
       <Rekomendasi
-        map
         title="Mulai dari lima tempat ini"
         intro="Banyumas punya air terjun, perbukitan hijau, wisata keluarga, dan kawasan bersejarah. Lima tempat ini memberi gambaran ragamnya."
         places={PLACES}

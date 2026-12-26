@@ -12,19 +12,6 @@ export function toImages(value) {
   return value.split(separator).map((url) => url.trim()).filter(Boolean)
 }
 
-export function toItem(row, type) {
-  return {
-    id: row.id,
-    type,
-    title: row.nama,
-    subtitle: row.subtittle || '',
-    description: row.deskripsi || '',
-    funfact: row.funfact || '',
-    images: toImages(row.gambar_url),
-    createdAt: row.created_at || '',
-  }
-}
-
 // Every word of the query must appear somewhere in the item.
 export function searchItems(items, query) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)

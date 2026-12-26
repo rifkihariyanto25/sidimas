@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { toImages, toItem, searchItems } from '../src/lib/konten.js'
+import { existsSync } from 'node:fs'
+import { toImages, searchItems } from '../src/lib/konten.js'
+import { KONTEN } from '../src/lib/data-konten.js'
+import { TYPES } from '../src/lib/kategori.js'
 
 test('toImages reads every stored format', () => {
   assert.deepEqual(toImages(null), [])
@@ -10,21 +13,18 @@ test('toImages reads every stored format', () => {
   assert.deepEqual(toImages('["a.jpg","b.jpg"]'), ['a.jpg', 'b.jpg'])
 })
 
-test('toItem fills empty columns', () => {
-  const item = toItem({ id: 1, nama: 'Curug', deskripsi: null, gambar_url: null }, 'wisata')
-  assert.equal(item.title, 'Curug')
-  assert.equal(item.description, '')
-  assert.deepEqual(item.images, [])
+test('searchItems needs every word, in any field and any case', () => {
+  const ids = (query) => searchItems(KONTEN, query).map((item) => item.id)
+  assert.equal(ids('  ').length, KONTEN.length)
+  assert.deepEqual(ids('CILONGOK curug'), ['curug-cipendok'])
+  assert.deepEqual(ids('kuliner mendo'), ['mendoan'])
+  assert.deepEqual(ids('curug tempe'), [])
 })
 
-test('searchItems needs every word, in any field and any case', () => {
-  const items = [
-    toItem({ id: 1, nama: 'Curug Cipendok', deskripsi: 'Air terjun di Cilongok' }, 'wisata'),
-    toItem({ id: 2, nama: 'Mendoan', deskripsi: 'Tempe goreng' }, 'kuliner'),
-  ]
-  const ids = (query) => searchItems(items, query).map((item) => item.id)
-  assert.deepEqual(ids('  '), [1, 2])
-  assert.deepEqual(ids('CILONGOK curug'), [1])
-  assert.deepEqual(ids('kuliner'), [2])
-  assert.deepEqual(ids('curug tempe'), [])
+test('every entry has a unique address, a source, and photos that exist with alt text', () => {
+  assert.equal(new Set(KONTEN.map((item) => item.id)).size, KONTEN.length)
+  for (const { id, type, title, subtitle, description, sumber, images } of KONTEN) {
+    assert.ok(TYPES.includes(type) && title && subtitle && description && sumber.length, id)
+    for (const { src, alt } of images) assert.ok(alt && existsSync(`public${src}`), `${id}: ${src}`)
+  }
 })

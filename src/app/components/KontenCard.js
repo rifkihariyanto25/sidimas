@@ -7,8 +7,9 @@ export default function KontenCard({ item, showType }) {
     <article className="group relative">
       <div className="aspect-[4/3] overflow-hidden rounded-lg">
         <Foto
-          src={item.images[0]}
-          alt={item.title}
+          src={item.images[0]?.src}
+          position={item.images[0]?.position}
+          alt={item.images[0]?.alt || item.title}
           className="h-full w-full transition-transform duration-300 group-hover:scale-105"
         />
       </div>
