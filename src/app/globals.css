@@ -20,6 +20,7 @@
   .wadah { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
   .tombol { @apply inline-flex min-h-[48px] items-center justify-center rounded-lg bg-daun-700 px-6 font-bold text-white transition-colors hover:bg-daun-900; }
   .tombol-kuning { @apply inline-flex min-h-[48px] items-center justify-center rounded-lg bg-kunyit px-6 font-bold text-daun-900 transition-colors hover:bg-kunyit-dark; }
+  .tombol-kuning:focus-visible { outline-offset: 3px; }
   .tautan { @apply font-bold text-daun-700 underline decoration-2 underline-offset-4 hover:text-daun-900; }
   /* Lumbon (taro leaf), a Banyumas batik motif. */
   .lumbon { background-image: url('/lumbon.svg'); background-size: 120px 90px; }
