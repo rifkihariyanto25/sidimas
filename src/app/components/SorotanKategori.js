@@ -42,6 +42,7 @@ export default function SorotanKategori({ type }) {
         <div className={layout.photo}>
           <Foto
             src={photos[active] || foto}
+            sizes="(min-width: 1024px) 60vw, 100vw"
             alt={photos[active] ? `${judul}, foto ${active + 1}` : alt}
             className={`w-full rounded-lg ${dark ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}
           />
@@ -56,7 +57,7 @@ export default function SorotanKategori({ type }) {
                   onClick={() => setActive(i)}
                   className={`h-14 min-w-0 max-w-20 flex-1 overflow-hidden rounded-lg border-4 ${active === i ? (dark ? 'border-kunyit' : 'border-daun-700') : 'border-transparent hover:border-daun-300'}`}
                 >
-                  <Foto src={src} alt="" className="h-full w-full" />
+                  <Foto src={src} alt="" className="h-full w-full" sizes="80px" />
                 </button>
               ))}
             </div>

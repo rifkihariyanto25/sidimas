@@ -54,7 +54,7 @@ export default function DetailKonten({ type, id }) {
         <h1 className="mt-4 max-w-3xl text-4xl md:text-5xl">{item.title}</h1>
         {item.subtitle && <p className="mt-3 max-w-2xl text-xl text-neutral-700">{item.subtitle}</p>}
 
-        <Foto src={item.images[active]} alt={`${item.title}, foto ${active + 1}`} className="mt-8 aspect-[4/3] w-full rounded-lg md:aspect-[16/8]" />
+        <Foto src={item.images[active]} alt={`${item.title}, foto ${active + 1}`} className="mt-8 aspect-[4/3] w-full rounded-lg md:aspect-[16/8]" sizes="(min-width: 1152px) 1088px, 100vw" />
         {item.images.length > 1 && (
           <div className="mt-3 flex flex-wrap gap-3" role="group" aria-label="Pilih foto">
             {item.images.map((src, i) => (
@@ -66,7 +66,7 @@ export default function DetailKonten({ type, id }) {
                 onClick={() => setActive(i)}
                 className={`h-16 w-20 overflow-hidden rounded-lg border-4 md:h-20 md:w-28 ${active === i ? 'border-daun-700' : 'border-transparent hover:border-daun-300'}`}
               >
-                <Foto src={src} alt="" className="h-full w-full" />
+                <Foto src={src} alt="" className="h-full w-full" sizes="112px" />
               </button>
             ))}
           </div>
