@@ -78,7 +78,7 @@ export default function Home() {
               <p className="mt-4 max-w-lg text-lg text-daun-900">
                 Belum tahu mau mulai dari mana? Baca lima tempat pilihan kami, lengkap dengan tautan petanya.
               </p>
-              <Link href="/wisata" className="tombol mt-6">Buka halaman wisata</Link>
+              <Link href="/wisata#rekomendasi" className="tombol mt-6">Lihat lima tempat</Link>
             </div>
           </div>
         </section>

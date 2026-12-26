@@ -1,7 +1,7 @@
 // Editorial picks below the list. With `map`, each place links to its location.
 export default function Rekomendasi({ title, intro, places, map }) {
   return (
-    <section className="bg-sogan-50 py-14 md:py-20">
+    <section id="rekomendasi" className="scroll-mt-20 bg-sogan-50 py-14 md:py-20">
       <div className={`wadah grid gap-10 ${map ? 'lg:grid-cols-[1fr_1.1fr] lg:items-start' : ''}`}>
         <div className={map ? 'lg:sticky lg:top-28' : 'max-w-2xl'}>
           <h2 className="text-3xl md:text-4xl">{title}</h2>

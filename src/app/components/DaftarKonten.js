@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import KontenCard from './KontenCard'
 import useKonten from '@/lib/useKonten'
 import { searchItems } from '@/lib/konten'
@@ -13,13 +13,21 @@ export default function DaftarKonten({ types, initialQuery = '' }) {
   const [query, setQuery] = useState(initialQuery)
   const [type, setType] = useState('')
   const options = types.split(',')
+
+  // The loaded list pushes #rekomendasi down, so go there again once its height is known.
+  useEffect(() => {
+    if (status !== 'loading' && window.location.hash === '#rekomendasi') {
+      document.getElementById('rekomendasi')?.scrollIntoView({ behavior: 'instant' })
+    }
+  }, [status])
+
   const many = options.length > 1
   const name = many ? 'konten' : KATEGORI[types].label.toLowerCase()
   const empty = status === 'ready' && items.length === 0
   const shown = searchItems(type ? items.filter((item) => item.type === type) : items, query)
 
   return (
-    <section className="wadah py-10 md:py-14" aria-label={`Daftar ${name}`}>
+    <section className="wadah py-8 md:py-14" aria-label={`Daftar ${name}`}>
       {!empty && <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="w-full max-w-lg">
           <label htmlFor="cari" className="block font-bold text-daun-900">
@@ -53,7 +61,7 @@ export default function DaftarKonten({ types, initialQuery = '' }) {
         )}
       </div>}
 
-      <p role="status" className="mt-6 text-neutral-700">
+      <p role="status" className="mt-4 text-neutral-700 md:mt-6">
         {status === 'loading' && `Memuat daftar ${name}...`}
         {status === 'error' && `Daftar ${name} belum bisa ditampilkan. Server atau koneksi internet sedang bermasalah. Coba muat ulang beberapa saat lagi.`}
         {status === 'ready' && shown.length > 0 && `${shown.length} ${name} ditemukan`}
@@ -82,7 +90,7 @@ export default function DaftarKonten({ types, initialQuery = '' }) {
         </p>
       )}
 
-      <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid gap-x-6 md:mt-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {status === 'loading' &&
           [1, 2, 3].map((n) => <div key={n} className="aspect-[4/3] rounded-lg bg-daun-100" aria-hidden="true" />)}
         {status === 'ready' && shown.map((item) => <KontenCard key={`${item.type}-${item.id}`} item={item} showType={many} />)}
