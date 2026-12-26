@@ -11,9 +11,10 @@ export default function KategoriPage({ type, children }) {
       <main id="isi">
         <div className="bg-daun-900">
           <div className="mx-auto grid max-w-[1440px] md:grid-cols-2">
-            <div className="flex flex-col justify-center px-5 py-10 md:px-8 md:py-20 lg:pl-[max(2rem,calc((min(100vw,1440px)-72rem)/2+2rem))]">
-              <h1 className="text-4xl text-white md:text-5xl">{judul}</h1>
-              <p className="mt-4 max-w-md text-lg text-daun-100">{ringkas}</p>
+            <div className="relative flex flex-col justify-center px-5 py-10 md:px-8 md:py-20 lg:pl-[max(2rem,calc((min(100vw,1440px)-72rem)/2+2rem))]">
+              <div className="lumbon absolute inset-0 opacity-20" aria-hidden="true" />
+              <h1 className="relative text-4xl text-white md:text-5xl">{judul}</h1>
+              <p className="relative mt-4 max-w-md text-lg text-daun-100">{ringkas}</p>
             </div>
             <img
               src={foto}

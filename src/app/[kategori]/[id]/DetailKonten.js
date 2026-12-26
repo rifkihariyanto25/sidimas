@@ -81,7 +81,7 @@ export default function DetailKonten({ type, id }) {
       </article>
 
       {others.length > 0 && (
-        <section className="bg-daun-50 py-14">
+        <section className="bg-sogan-50 py-14">
           <div className="wadah">
             <h2 className="text-3xl">{label} lainnya</h2>
             <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
